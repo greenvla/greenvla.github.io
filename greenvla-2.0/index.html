@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>GreenVLA 2.0 · Sber Robotics Center</title>
+  <meta name="description" content="GreenVLA 2.0 — Sber Robotics Center. Coming soon." />
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
+  <link rel="icon" href="favicon.ico" sizes="32x32" />
+  <style>
+    @font-face {
+      font-family: "SB Sans Text";
+      src: url("media/fonts/sbsans-text.woff") format("woff");
+      font-weight: 100 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "SB Sans Text";
+      src: url("media/fonts/sbsans-text-bold.woff") format("woff");
+      font-weight: 600 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "SB Sans Display";
+      src: url("media/fonts/sbsans-display.woff") format("woff");
+      font-weight: 500 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #f9f7f2;
+      --head: #191f1d;
+      --text: #343b38;
+      --text-2: #5f6864;
+      --text-3: #87918c;
+      --green: #13946a;
+      --green-ink: #0b5d42;
+      --green-soft: rgba(19, 148, 106, 0.1);
+      --f-display: "SB Sans Display", "SB Sans Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --f-sans: "SB Sans Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--f-sans);
+      font-size: 16.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+    }
+
+    .hero-title-block {
+      width: 100%;
+      max-width: 820px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hero-kicker-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-2);
+      margin-bottom: 0.65rem;
+    }
+    .hero-kicker-pill {
+      color: var(--green-ink);
+      background: var(--green-soft);
+      padding: 0.2rem 0.68rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .hero-kicker-dot { color: var(--text-3); }
+    .hero-kicker-date { color: var(--text-2); font-weight: 500; }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--f-display);
+      font-size: clamp(44px, 6.2vw, 76px);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      color: var(--head);
+    }
+    .hero-ver {
+      color: var(--green);
+    }
+    .hero-subtitle {
+      margin: 0.95rem 0 0;
+      font-size: clamp(17px, 1.45vw, 20px);
+      line-height: 1.5;
+      color: var(--text-2);
+      max-width: 58ch;
+    }
+  </style>
+</head>
+<body>
+  <main class="hero-title-block">
+    <div class="hero-kicker-row">
+      <span class="hero-kicker-pill">Sber Robotics Center</span>
+      <span class="hero-kicker-dot" aria-hidden="true">&middot;</span>
+      <span class="hero-kicker-date">November 2026</span>
+    </div>
+    <h1 class="hero-title">GreenVLA <span class="hero-ver">2.0</span></h1>
+    <p class="hero-subtitle">Coming soon.</p>
+  </main>
+</body>
+</html>
