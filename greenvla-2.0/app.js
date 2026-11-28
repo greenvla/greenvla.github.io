@@ -441,6 +441,20 @@
       shimmerTimer = setTimeout(() => liveMeta.classList.remove('is-shimmering'), 820);
     };
 
+    const archTheatre = document.getElementById('arch-theatre');
+    const archScroll = document.getElementById('arch-scroll');
+    const mobileCard = document.getElementById('arch-mobile-card');
+    const mobileCardBody = document.getElementById('arch-mobile-card-body');
+    const mobileClose = document.getElementById('arch-mobile-close');
+    const PANEL_IDS = {
+      frames: 'at-frames-panel',
+      proprio: 'at-proprio-panel',
+      'proprio-r': 'at-proprio-panel',
+      meta: 'at-meta-panel',
+      l1: 'at-l1-panel',
+      vqa: 'at-vqa-panel'
+    };
+
     const setFocus = next => {
       if (activeFocus === next) return;
       const prev = activeFocus;
@@ -463,6 +477,29 @@
       archCanvas.classList.toggle('is-meta-open', next === 'meta');
       archCanvas.classList.toggle('is-l1-open', next === 'l1');
       archCanvas.classList.toggle('is-vqa-open', next === 'vqa');
+
+      if (archTheatre) archTheatre.classList.toggle('has-mobile-focus', Boolean(next));
+      if (mobileCard && mobileCardBody) {
+        const panelId = next ? PANEL_IDS[next] : null;
+        const srcPanel = panelId ? document.getElementById(panelId) : null;
+        if (srcPanel) {
+          mobileCardBody.innerHTML = '';
+          Array.from(srcPanel.children).forEach(child => {
+            if (child.classList && child.classList.contains('at-dp-x')) return;
+            mobileCardBody.appendChild(child.cloneNode(true));
+          });
+          mobileCardBody.querySelectorAll('[data-teaser-link]').forEach(link => {
+            link.addEventListener('click', () => setFocus(null));
+          });
+          mobileCard.hidden = false;
+        } else {
+          mobileCard.hidden = true;
+          mobileCardBody.innerHTML = '';
+        }
+      }
+      if (next && archScroll && archScroll.scrollWidth > archScroll.clientWidth + 4) {
+        archScroll.scrollTo({ left: 16, behavior: 'smooth' });
+      }
 
       if (framesTrigger) framesTrigger.setAttribute('aria-expanded', String(next === 'frames'));
       if (proprioTrigger) proprioTrigger.setAttribute('aria-expanded', String(next === 'proprio'));
@@ -502,6 +539,7 @@
     };
 
     const toggleFocus = key => setFocus(activeFocus === key ? null : key);
+    if (mobileClose) mobileClose.addEventListener('click', () => setFocus(null));
 
     // Frames bindings
     if (framesTrigger) {

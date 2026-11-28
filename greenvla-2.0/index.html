@@ -7,7 +7,7 @@
   <meta name="description" content="GreenVLA 2.0 unifies whole-body humanoids & manipulation, legged robot navigation, and autonomous driving in one multi-embodiment Vision-Language-Action pretraining." />
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
   <link rel="icon" href="favicon.ico" sizes="32x32" />
-  <link rel="stylesheet" href="styles.css?v=20261128s" />
+  <link rel="stylesheet" href="styles.css?v=20261128t" />
   <link rel="stylesheet" href="results.css?v=20261128m" />
 </head>
 <body>
@@ -270,9 +270,11 @@
           <div class="arch-stage-badge">
             <span class="arch-step-title">GreenVLA 2.0 · Unified VLM + Action Expert</span>
           </div>
+          <span class="arch-mobile-hint" aria-hidden="true">Swipe &harr;</span>
         </div>
 
         <!-- 1000x560 Coordinate-Locked Interactive Architecture Stage -->
+        <div class="arch-scroll" id="arch-scroll">
         <div class="arch-canvas" id="arch-canvas" aria-label="GreenVLA 2.0 architecture diagram">
           <!-- SVG Layer: minimal connectors & KV fan-out -->
           <svg class="arch-svg-layer" id="arch-svg-layer" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
@@ -1083,6 +1085,11 @@
             <span class="alm-badge" id="alm-badge">quality · mode</span>
           </div>
         </div>
+        </div>
+        <div class="arch-mobile-card" id="arch-mobile-card" hidden aria-live="polite">
+          <button type="button" class="at-dp-x" id="arch-mobile-close" aria-label="Close">&times;</button>
+          <div class="arch-mobile-card-body" id="arch-mobile-card-body"></div>
+        </div>
       </div>
 
       <div class="spec-strip">
@@ -1745,7 +1752,7 @@
     <div class="footer-copy">GreenVLA 2.0 · Sber Robotics Center · 2026</div>
   </footer>
 
-  <script src="app.js?v=20261128t"></script>
+  <script src="app.js?v=20261128u"></script>
   <script defer src="results.js?v=20261128x"></script>
 </body>
 </html>
