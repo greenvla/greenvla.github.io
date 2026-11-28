@@ -3,125 +3,1749 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>GreenVLA 2.0 · Sber Robotics Center</title>
-  <meta name="description" content="GreenVLA 2.0 — Sber Robotics Center. Coming soon." />
+  <title>GreenVLA 2.0 · Generalist Pretraining across Physical AI</title>
+  <meta name="description" content="GreenVLA 2.0 unifies whole-body humanoids & manipulation, legged robot navigation, and autonomous driving in one multi-embodiment Vision-Language-Action pretraining." />
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
   <link rel="icon" href="favicon.ico" sizes="32x32" />
-  <style>
-    @font-face {
-      font-family: "SB Sans Text";
-      src: url("media/fonts/sbsans-text.woff") format("woff");
-      font-weight: 100 500;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "SB Sans Text";
-      src: url("media/fonts/sbsans-text-bold.woff") format("woff");
-      font-weight: 600 900;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "SB Sans Display";
-      src: url("media/fonts/sbsans-display.woff") format("woff");
-      font-weight: 500 900;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    :root {
-      --bg: #f9f7f2;
-      --head: #191f1d;
-      --text: #343b38;
-      --text-2: #5f6864;
-      --text-3: #87918c;
-      --green: #13946a;
-      --green-ink: #0b5d42;
-      --green-soft: rgba(19, 148, 106, 0.1);
-      --f-display: "SB Sans Display", "SB Sans Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --f-sans: "SB Sans Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body { height: 100%; }
-    body {
-      margin: 0;
-      min-height: 100svh;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--f-sans);
-      font-size: 16.5px;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      display: grid;
-      place-items: center;
-      padding: 2rem;
-    }
-
-    .hero-title-block {
-      width: 100%;
-      max-width: 820px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .hero-kicker-row {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 0.55rem;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--text-2);
-      margin-bottom: 0.65rem;
-    }
-    .hero-kicker-pill {
-      color: var(--green-ink);
-      background: var(--green-soft);
-      padding: 0.2rem 0.68rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-    .hero-kicker-dot { color: var(--text-3); }
-    .hero-kicker-date { color: var(--text-2); font-weight: 500; }
-
-    .hero-title {
-      margin: 0;
-      font-family: var(--f-display);
-      font-size: clamp(44px, 6.2vw, 76px);
-      font-weight: 700;
-      line-height: 1.02;
-      letter-spacing: -0.035em;
-      color: var(--head);
-    }
-    .hero-ver {
-      color: var(--green);
-    }
-    .hero-subtitle {
-      margin: 0.95rem 0 0;
-      font-size: clamp(17px, 1.45vw, 20px);
-      line-height: 1.5;
-      color: var(--text-2);
-      max-width: 58ch;
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css?v=20261128s" />
+  <link rel="stylesheet" href="results.css?v=20261128m" />
 </head>
 <body>
-  <main class="hero-title-block">
-    <div class="hero-kicker-row">
-      <span class="hero-kicker-pill">Sber Robotics Center</span>
-      <span class="hero-kicker-dot" aria-hidden="true">&middot;</span>
-      <span class="hero-kicker-date">November 2026</span>
+  <a class="skip-link" href="#domains">Skip to content</a>
+  <div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="GreenVLA 2.0 home">
+        <img src="media/sber-robotics-logo.png" alt="Sber Robotics Center" class="brand-logo" />
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span>GreenVLA 2.0</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#domains" class="nav-hide-sm">Overview</a>
+        <a href="#architecture" class="nav-hide-sm">Architecture</a>
+        <a href="#data" class="nav-hide-sm">Data</a>
+        <a href="#results" class="nav-hide-sm">Results</a>
+        <div class="nav-dd">
+          <button type="button" class="nav-dd-btn" id="nav-dd-btn" aria-expanded="false" aria-controls="nav-dd-menu">
+            <span>Sections</span>
+            <svg class="nav-dd-caret" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M2.5 4.25 L6 7.75 L9.5 4.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="nav-dd-menu" id="nav-dd-menu" role="menu">
+            <div class="nav-dd-kicker">On this page</div>
+            <a href="#domains" role="menuitem">Overview</a>
+            <a href="#architecture" role="menuitem">Architecture</a>
+            <a href="#data" role="menuitem">Pretraining Data</a>
+            <a href="#corpus-diversity" class="sub" role="menuitem">Task &amp; Scene Diversity</a>
+            <a href="#unified-actions" class="sub" role="menuitem">Unified Action Space</a>
+            <a href="#data-quality" class="sub" role="menuitem">World Critic Model</a>
+            <a href="#results" role="menuitem">Results</a>
+            <a href="#res-vlm" class="sub" role="menuitem">VLM Spatial</a>
+            <a href="#res-sim" class="sub" role="menuitem">Sim Benchmarks</a>
+            <a href="#res-humanoid" class="sub" role="menuitem">Humanoid Deployment</a>
+            <a href="#res-driving" class="sub" role="menuitem">Autonomous Driving</a>
+            <a href="#res-videoqa" class="sub" role="menuitem">Subtask Annotation</a>
+            <a href="#cite" role="menuitem">Citation</a>
+          </div>
+        </div>
+      </nav>
     </div>
-    <h1 class="hero-title">GreenVLA <span class="hero-ver">2.0</span></h1>
-    <p class="hero-subtitle">Coming soon.</p>
+  </header>
+
+  <aside class="toc-rail" id="toc-rail" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <div class="toc-group">
+      <a href="#domains">Overview</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#data">Pretraining Data</a>
+      <a href="#corpus-diversity" class="sub">Task &amp; Scene Diversity</a>
+      <a href="#unified-actions" class="sub">Unified Action Space</a>
+      <a href="#data-quality" class="sub">World Critic Model</a>
+      <a href="#results">Results</a>
+      <a href="#res-vlm" class="sub">VLM Spatial</a>
+      <a href="#res-sim" class="sub">Sim Benchmarks</a>
+      <a href="#res-humanoid" class="sub">Humanoid Deployment</a>
+      <a href="#res-driving" class="sub">Autonomous Driving</a>
+      <a href="#res-videoqa" class="sub">Subtask Annotation</a>
+      <a href="#cite">Citation</a>
+    </div>
+  </aside>
+
+  <!-- HERO: Framed rounded video on top, title below -->
+  <section class="hero-editorial" id="top">
+    <div class="hero-editorial-inner">
+      <div class="hero-media-frame">
+        <video
+          id="hero-video"
+          class="hero-framed-video"
+          src="media/hero_main.mp4?v=3"
+          poster="media/posters/hero_main.jpg?v=3"
+          muted
+          loop
+          playsinline
+          autoplay
+          preload="metadata"
+        ></video>
+        <div class="hero-media-controls">
+          <button type="button" class="hero-ctl-btn" id="hero-toggle" aria-label="Pause video">Pause</button>
+          <button type="button" class="hero-ctl-btn" id="hero-replay" aria-label="Replay hero video">&#8635; Replay</button>
+        </div>
+      </div>
+
+      <div class="hero-title-block">
+        <div class="hero-kicker-row">
+          <span class="hero-kicker-pill">Sber Robotics Center</span>
+          <span class="hero-kicker-dot" aria-hidden="true">&middot;</span>
+          <span class="hero-kicker-date">November 2026</span>
+        </div>
+        <h1 class="hero-title">GreenVLA <span class="hero-ver">2.0</span></h1>
+        <p class="hero-subtitle">
+          One generalist VLA across Physical AI — whole-body humanoids, bimanual manipulators, delivery robots, and autonomous vehicles.
+        </p>
+        <p class="hero-authors" aria-label="Authors">
+          <span>R. Babakian</span>,
+          <span>D. Nerus</span>,
+          <span>A. Raevskiy</span>,
+          <span>A. Fedorov</span>,
+          <span>D. Kulikov</span>,
+          <span>G. Sidorov</span>,
+          <span>D. Karatyshchev</span>,
+          <span>M. Artemyev</span>,
+          <span>K. Askarbek</span>,
+          <span>E. Kupryashin</span>,
+          <span>P. Fedotova</span>,
+          <span>A. Postnikov</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <main class="page-main">
+    <!-- SECTION 1: UNIFIED APPLE BENTO WITH L-SHAPED UNIFIED ACTION SPACE + LIVE 3D + 4 VIDEOS -->
+    <section class="sec sec-first" id="domains">
+      <div class="apple-bento" id="uas-hub" aria-label="GreenVLA 2.0 foundation overview and unified action space">
+        <!-- Row 1: Hero Foundation Tile + Scale Tiles -->
+        <div class="bento-card bento-hero">
+          <span class="bento-kicker">Foundation Model</span>
+          <h2>One VLA Trained Across Physical AI</h2>
+          <p>
+            Hybrid <strong>Qwen3.5</strong> VLM + continuous <strong>Flow-Matching Action Expert</strong> — one model spanning manipulation, locomotion, and driving.
+          </p>
+        </div>
+
+        <div class="bento-card bento-mint">
+          <span class="bento-kicker">Physical Scale</span>
+          <strong class="bento-num tabular">~60K h</strong>
+          <p>8 physical domains in one corpus.</p>
+        </div>
+
+        <div class="bento-card bento-warm">
+          <span class="bento-kicker">VLM Co-Training</span>
+          <strong class="bento-num tabular">155M</strong>
+          <p>Spatial grounding &amp; video QA.</p>
+        </div>
+
+        <!-- Row 2: Top Cap of L-Shaped Unified Action Space Tile + 2 Compact Tiles -->
+        <div class="bento-uas-cap">
+          <span class="bento-kicker">Unified Action Space · 128D</span>
+          <strong>Shared Across Every Body</strong>
+          <p>One shared action layout transfers skills across different embodiments.</p>
+        </div>
+
+        <div class="bento-card bento-compact">
+          <span class="bento-kicker">Whole-Body Control</span>
+          <strong>Unified Full-Body Policy</strong>
+          <p>Coordinates locomotion, torso posture, and dexterous bimanual manipulation in one policy.</p>
+        </div>
+
+        <div class="bento-card bento-compact">
+          <span class="bento-kicker">Self-Correction</span>
+          <strong>Learns to Recover from Mistakes</strong>
+          <p>A learned World Critic scores task progress, turning failed grasps into reliable retries.</p>
+        </div>
+
+        <!-- Row 3: Wide Continuation of L-Shaped Unified Action Space Tile -->
+        <div class="bento-uas-body">
+          <div class="uas-stage" id="uas-stage">
+            <!-- Minimal Apple-Style Channel Pills -->
+            <div class="uas-pills" id="uas-channels" role="group" aria-label="Unified Action Space channels">
+              <button type="button" class="uas-pill" data-ch="l_arm" style="--cc:#13946a"><i></i>Left Arm</button>
+              <button type="button" class="uas-pill" data-ch="r_arm" style="--cc:#d97706"><i></i>Right Arm</button>
+              <button type="button" class="uas-pill" data-ch="l_hand" style="--cc:#0f8f63"><i></i>Left Hand</button>
+              <button type="button" class="uas-pill" data-ch="r_hand" style="--cc:#c27803"><i></i>Right Hand</button>
+              <button type="button" class="uas-pill" data-ch="body" style="--cc:#2563eb"><i></i>Torso</button>
+              <button type="button" class="uas-pill" data-ch="legs" style="--cc:#7659b8"><i></i>Legs</button>
+              <button type="button" class="uas-pill" data-ch="base" style="--cc:#0d9488"><i></i>Base</button>
+            </div>
+          </div>
+
+          <!-- Unified 4-Column Interactive Zone (each column spans both 3D robot & its video seamlessly) -->
+          <div class="uas-columns-zone" id="uas-columns-zone">
+            <!-- Seamless Interactive 3D Stage -->
+            <div class="uas-3d-wrap is-fallback" id="uas-3d-wrap">
+              <iframe
+                id="uas-3d-iframe"
+                class="uas-3d-iframe"
+                title="Interactive 3D showcase of four GreenVLA embodiments"
+                loading="lazy"
+                hidden
+              ></iframe>
+              <div class="uas-3d-fallback" id="uas-3d-fallback">
+                <video
+                  id="uas-3d-video"
+                  src="media/hub_3d_4robots.mp4"
+                  poster="media/posters/hub_3d_4robots.jpg"
+                  muted
+                  loop
+                  playsinline
+                  autoplay
+                  preload="metadata"
+                ></video>
+              </div>
+              <div class="uas-3d-hitgrid" aria-hidden="true">
+                <div class="uas-3d-hit" data-robot-hit="green"></div>
+                <div class="uas-3d-hit" data-robot-hit="galaxea"></div>
+                <div class="uas-3d-hit" data-robot-hit="dogster"></div>
+                <div class="uas-3d-hit" data-robot-hit="car"></div>
+              </div>
+            </div>
+
+            <!-- 4 Compact Real-World & Sim HD Videos Aligned 1-to-1 Under Each Robot -->
+            <div class="hub-grid" id="hub-grid">
+            <article class="hub-card" data-robot="green" style="--hc:#13946a" tabindex="0">
+              <div class="hub-media">
+                <video src="media/hub_humanoid.mp4" poster="media/posters/hub_humanoid.jpg" muted loop playsinline autoplay preload="metadata"></video>
+              </div>
+              <div class="hub-bar">
+                <strong>Humanoid Robots</strong>
+              </div>
+            </article>
+
+            <article class="hub-card" data-robot="galaxea" style="--hc:#2563eb" tabindex="0">
+              <div class="hub-media">
+                <video src="media/hub_bimanual.mp4" poster="media/posters/hub_bimanual.jpg" muted loop playsinline autoplay preload="metadata"></video>
+              </div>
+              <div class="hub-bar">
+                <strong>Bimanual Robots</strong>
+              </div>
+            </article>
+
+            <article class="hub-card" data-robot="dogster" style="--hc:#c27803" tabindex="0">
+              <div class="hub-media">
+                <video src="media/upstream/internal_sim_drive.mp4" poster="media/upstream/posters/internal_sim_drive.jpg" muted loop playsinline autoplay preload="metadata"></video>
+              </div>
+              <div class="hub-bar">
+                <strong>Delivery Robots</strong>
+              </div>
+            </article>
+
+            <article class="hub-card" data-robot="car" style="--hc:#0d9488" tabindex="0">
+              <div class="hub-media">
+                <video src="media/upstream/alpasim_rollouts.mp4" poster="media/upstream/posters/alpasim_rollouts.jpg" muted loop playsinline autoplay preload="metadata"></video>
+              </div>
+              <div class="hub-bar">
+                <strong>Autonomous Vehicles</strong>
+              </div>
+            </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ARCHITECTURE & NEW CAPABILITIES -->
+    <section class="sec" id="architecture">
+      <div class="sec-header">
+        <span class="sec-kicker">02 · Model Architecture</span>
+        <h2>Hybrid VLM Backbone + Flow-Matching Action Expert</h2>
+        <p class="sec-lead">
+          GreenVLA 2.0 pairs a hybrid <strong>Qwen3.5</strong> vision-language backbone with a dedicated continuous <strong>Flow-Matching Action Expert</strong>. During pretraining, the backbone learns semantics, spatial reasoning, and discrete FAST action tokens over multi-frame history. For continuous control, the action expert attends directly to the backbone's full-attention KV cache and integrates smooth multi-step action chunks.
+        </p>
+      </div>
+
+      <div class="arch-theatre" id="arch-theatre">
+        <div class="arch-theatre-top">
+          <div class="arch-stage-badge">
+            <span class="arch-step-title">GreenVLA 2.0 · Unified VLM + Action Expert</span>
+          </div>
+        </div>
+
+        <!-- 1000x560 Coordinate-Locked Interactive Architecture Stage -->
+        <div class="arch-canvas" id="arch-canvas" aria-label="GreenVLA 2.0 architecture diagram">
+          <!-- SVG Layer: minimal connectors & KV fan-out -->
+          <svg class="arch-svg-layer" id="arch-svg-layer" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <marker id="at-arr-grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#13946a"/>
+              </marker>
+              <marker id="at-arr-amb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#c27803"/>
+              </marker>
+              <marker id="at-arr-blu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#2563eb"/>
+              </marker>
+              <marker id="at-arr-slt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#7c8a84"/>
+              </marker>
+              <linearGradient id="at-bridge-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#13946a" stop-opacity="0.04"/>
+                <stop offset="55%" stop-color="#13946a" stop-opacity="0.14"/>
+                <stop offset="100%" stop-color="#13946a" stop-opacity="0.06"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Input drop connectors into VLM (Frames -> Proprio -> Meta -> Task/Question) -->
+            <g class="at-conn-group is-visible" data-conn="frames">
+              <path d="M78,162 L78,202" stroke="#13946a" stroke-width="1.6" marker-end="url(#at-arr-grn)"/>
+              <path d="M156,162 L156,202" stroke="#13946a" stroke-width="1.6" marker-end="url(#at-arr-grn)"/>
+              <path d="M234,162 L234,202" stroke="#13946a" stroke-width="1.6" marker-end="url(#at-arr-grn)"/>
+            </g>
+            <g class="at-conn-group is-visible" data-conn="proprio">
+              <path d="M332,162 L332,202" stroke="#2563eb" stroke-width="1.6" marker-end="url(#at-arr-blu)"/>
+            </g>
+            <g class="at-conn-group is-visible" data-conn="meta">
+              <path d="M434,162 L434,202" stroke="#c27803" stroke-width="1.6" marker-end="url(#at-arr-amb)"/>
+            </g>
+            <g class="at-conn-group is-visible" data-conn="task">
+              <path d="M592,162 L592,202" stroke="#7c8a84" stroke-width="1.6" marker-end="url(#at-arr-slt)"/>
+            </g>
+
+            <!-- Output connectors down from VLM -->
+            <g class="at-conn-group is-visible" data-conn="l1">
+              <path d="M142,342 L142,378" stroke="#2563eb" stroke-width="1.6" marker-end="url(#at-arr-blu)"/>
+            </g>
+            <g class="at-conn-group is-visible" data-conn="videoqa">
+              <path d="M383,342 L383,378" stroke="#2563eb" stroke-width="1.6" marker-end="url(#at-arr-blu)"/>
+            </g>
+            <g class="at-conn-group is-visible" data-conn="fast">
+              <path d="M604,342 L604,378" stroke="#13946a" stroke-width="1.6" marker-end="url(#at-arr-grn)"/>
+            </g>
+
+            <!-- Expert top inputs -> Action Expert -->
+            <g class="at-conn-group is-visible" data-conn="expert-in">
+              <path d="M830,162 L830,202" stroke="#2563eb" stroke-width="1.6" marker-end="url(#at-arr-blu)"/>
+            </g>
+            <g class="at-conn-group is-visible" data-conn="noise">
+              <path d="M924,162 L924,202" stroke="#c27803" stroke-width="1.6" marker-end="url(#at-arr-amb)"/>
+            </g>
+
+            <!-- Clean VLM -> Action Expert Context Bridge -->
+            <g class="at-conn-group at-kv-fan is-visible" data-conn="kv">
+              <rect x="694" y="261" width="90" height="26" rx="13" fill="url(#at-bridge-grad)"/>
+              <line x1="696" y1="264" x2="778" y2="264" stroke="#13946a" stroke-opacity="0.28" stroke-width="1.1" stroke-dasharray="3 4"/>
+              <line x1="696" y1="284" x2="778" y2="284" stroke="#13946a" stroke-opacity="0.28" stroke-width="1.1" stroke-dasharray="3 4"/>
+              <path class="kv-wire" d="M696,274 L782,274" fill="none" stroke="#13946a" stroke-width="1.8" marker-end="url(#at-arr-grn)"/>
+              <circle r="2.8" fill="#13946a" opacity="0.85">
+                <animateMotion dur="1.75s" repeatCount="indefinite" path="M696,274 L778,274"/>
+              </circle>
+            </g>
+
+            <!-- Action Expert -> Actions -->
+            <g class="at-conn-group is-visible" data-conn="actions">
+              <path d="M877,342 L877,378" stroke="#13946a" stroke-width="1.8" marker-end="url(#at-arr-grn)"/>
+            </g>
+          </svg>
+
+          <!-- Clean invisible hit-zones (no noisy helper labels) -->
+          <button
+            type="button"
+            class="at-frames-trigger"
+            id="at-frames-trigger"
+            aria-expanded="false"
+            aria-controls="at-frames-panel"
+            aria-label="Inspect multi-camera history frames"
+          ></button>
+
+          <button
+            type="button"
+            class="at-proprio-trigger"
+            id="at-proprio-trigger"
+            aria-expanded="false"
+            aria-controls="at-proprio-panel"
+            aria-label="Inspect proprioception state history"
+          ></button>
+
+          <button
+            type="button"
+            class="at-meta-trigger"
+            id="at-meta-trigger"
+            aria-expanded="false"
+            aria-controls="at-meta-panel"
+            aria-label="Inspect quality conditioning and metadata"
+          ></button>
+
+          <button
+            type="button"
+            class="at-proprio-r-trigger"
+            id="at-proprio-r-trigger"
+            aria-expanded="false"
+            aria-controls="at-proprio-panel"
+            aria-label="Inspect action expert proprioception state"
+          ></button>
+
+          <!-- 4. Task / Question -->
+          <div class="at-node at-task is-visible" data-node="task" tabindex="0">
+            <span class="at-node-label">Task / Question</span>
+            <span class="at-node-sub">Goal, subtask, or scene prompt</span>
+          </div>
+
+          <!-- MIDDLE ROW: HYBRID VLM BACKBONE (DeltaNet + Full Attention) -->
+          <div class="at-node at-vlm is-visible" data-node="vlm" tabindex="0">
+            <div class="at-vlm-head">
+              <strong>VLM Backbone</strong>
+              <span class="at-vlm-meta">Hybrid Recurrent + Full Attention</span>
+            </div>
+            <div class="at-vlm-stack" aria-label="Eight repeating blocks of three DeltaNet layers followed by one Full Attention layer">
+              <div class="at-vlm-repeat">
+                <span class="at-vlm-blk is-delta">DeltaNet</span>
+                <span class="at-vlm-blk is-delta">DeltaNet</span>
+                <span class="at-vlm-blk is-delta">DeltaNet</span>
+                <span class="at-vlm-blk is-attn">Full Attn</span>
+              </div>
+              <span class="at-vlm-mult" aria-label="Repeated 8 times">8&times;</span>
+            </div>
+          </div>
+
+          <!-- BOTTOM ROW: LIVE SLIDING GALLERY CARDS (Spatial & Grounding + Video Subtasks & QA) -->
+          <button type="button" class="at-node at-l1 is-visible" id="at-l1-btn" data-node="l1" aria-expanded="false" aria-controls="at-l1-panel">
+            <div class="at-ex-head">
+              <span class="at-node-label">Spatial &amp; Grounding</span>
+              <span class="at-ex-tag" id="at-l1-tag">BBoxes</span>
+            </div>
+            <div class="at-mini-carousel" id="at-l1-mini">
+              <div class="at-mc-slide is-cur">
+                <div class="at-ex-visual at-ex-bbox">
+                  <img src="media/research/jpg/1b4455f83b3a17b0.jpg" alt="" />
+                  <span class="at-ex-box" aria-hidden="true"></span>
+                  <span class="at-ex-cap">“Locate black cable” → [bbox]</span>
+                </div>
+              </div>
+              <div class="at-mc-slide">
+                <div class="at-ex-visual at-ex-point">
+                  <img src="media/research/webp/5245f31fc91335ea.webp" alt="" />
+                  <span class="at-ex-dot" aria-hidden="true"></span>
+                  <span class="at-ex-cap">“Free spot right of box” → [x, y]</span>
+                </div>
+              </div>
+              <div class="at-mc-slide">
+                <div class="at-ex-visual">
+                  <img src="media/l1/l1_00.webp" alt="" />
+                  <span class="at-ex-cap">“Sort depths 1, 2, 3” → 3-1-2</span>
+                </div>
+              </div>
+              <div class="at-mc-slide">
+                <div class="at-ex-visual">
+                  <img src="media/research/webp/d8d452fca85569f8.webp" alt="" />
+                  <span class="at-ex-cap">“Describe scene” → Robot arm...</span>
+                </div>
+              </div>
+            </div>
+            <div class="at-mc-dots" id="at-l1-mini-dots" aria-hidden="true">
+              <i class="is-on"></i><i></i><i></i><i></i>
+            </div>
+          </button>
+
+          <button type="button" class="at-node at-videoqa is-visible" id="at-vqa-btn" data-node="videoqa" aria-expanded="false" aria-controls="at-vqa-panel">
+            <div class="at-ex-head">
+              <span class="at-node-label">Video Subtasks &amp; QA</span>
+              <span class="at-ex-tag" id="at-vqa-tag">Timestamps</span>
+            </div>
+            <div class="at-mini-carousel" id="at-vqa-mini">
+              <div class="at-mc-slide is-cur">
+                <div class="at-ex-timeline">
+                  <div class="at-ex-bars"><i class="s1"></i><i class="s2"></i><i class="s3"></i></div>
+                  <div class="at-ex-rows">
+                    <span><b>0–4s</b> Reach shelf</span>
+                    <span><b>4–7s</b> Pick green tumbler</span>
+                  </div>
+                </div>
+              </div>
+              <div class="at-mc-slide">
+                <div class="at-ex-timeline">
+                  <div class="at-vqa-pill-row"><span>Observed: Pick tumbler</span></div>
+                  <div class="at-ex-rows">
+                    <span><b style="color:#1d4ed8">Next →</b> Place into order bag</span>
+                  </div>
+                </div>
+              </div>
+              <div class="at-mc-slide">
+                <div class="at-ex-timeline">
+                  <div class="at-ex-rows">
+                    <span><b>Q:</b> When does state change?</span>
+                    <span><b>A:</b> At 5.8s tumbler lifts off</span>
+                  </div>
+                </div>
+              </div>
+              <div class="at-mc-slide">
+                <div class="at-ex-timeline">
+                  <div class="at-vqa-pill-row"><span>Clip Action Caption</span></div>
+                  <div class="at-ex-rows">
+                    <span><b>Out:</b> Right hand lifts green tumbler</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="at-mc-dots" id="at-vqa-mini-dots" aria-hidden="true">
+              <i class="is-on"></i><i></i><i></i><i></i>
+            </div>
+          </button>
+
+          <div class="at-node at-fast is-visible" data-node="fast">
+            <span class="at-node-label">Discrete Actions</span>
+            <svg class="at-fast-icon" viewBox="0 0 148 44" aria-hidden="true">
+              <!-- Continuous wave -->
+              <path d="M5,29 C14,8 23,36 33,17 C38,9 43,23 47,21" fill="none" stroke="#13946a" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M5,23 C15,34 25,11 36,27 C41,33 44,24 47,26" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+              <!-- Arrow 1 -->
+              <path d="M52,22 L59,22 M56.5,19 L59.5,22 L56.5,25" fill="none" stroke="#829b91" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- DCT frequency columns -->
+              <rect x="65" y="9" width="5.5" height="27" rx="2" fill="#13946a"/>
+              <rect x="73" y="15" width="5.5" height="21" rx="2" fill="#1ea87a"/>
+              <rect x="81" y="23" width="5.5" height="13" rx="2" fill="#4ec49b"/>
+              <rect x="89" y="29" width="5.5" height="7" rx="2" fill="#9cdac4"/>
+              <rect x="97" y="33" width="5.5" height="3" rx="1.5" fill="#cfe9df"/>
+              <!-- Arrow 2 -->
+              <path d="M107,22 L114,22 M111.5,19 L114.5,22 L111.5,25" fill="none" stroke="#829b91" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Discrete BPE token pills -->
+              <rect x="119" y="8" width="24" height="8" rx="3" fill="#0d231b"/>
+              <rect x="119" y="18" width="24" height="8" rx="3" fill="#13946a"/>
+              <rect x="119" y="28" width="24" height="8" rx="3" fill="#2563eb"/>
+              <line x1="124" y1="12" x2="138" y2="12" stroke="#a7f3d0" stroke-width="1.6" stroke-linecap="round"/>
+              <line x1="124" y1="22" x2="135" y2="22" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+              <line x1="124" y1="32" x2="137" y2="32" stroke="#dbeafe" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span class="at-node-sub">via FAST tokenizer</span>
+          </div>
+
+          <!-- RIGHT SIDE: STAGE 2 ACTION EXPERT (its 3 live Proprio cards live below with .at-live-prop-r) -->
+          <div class="at-node at-noise is-visible" data-node="noise" tabindex="0">
+            <span class="at-node-label">Noise x<sub>t</sub></span>
+            <div class="at-noise-bars" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+
+          <div class="at-node at-expert is-visible" data-node="expert" tabindex="0">
+            <strong class="at-expert-title">Action Expert</strong>
+            <span class="at-expert-sub">Flow Matching<br/>Denoising (t: 1 → 0)</span>
+          </div>
+
+          <div class="at-node at-actions is-visible" data-node="actions" tabindex="0">
+            <span class="at-node-label">Continuous Actions</span>
+            <canvas class="at-actions-canvas" id="at-actions-canvas" aria-hidden="true"></canvas>
+          </div>
+
+          <!-- SHARED FROSTED BACKDROP -->
+          <div class="at-focus-backdrop" id="at-focus-backdrop" aria-hidden="true"></div>
+
+          <!-- ELEMENT 1 EXPANDED LAYER: 3×3 TIMELINES + RIGHT DESCRIPTION -->
+          <div class="at-timeline-guides" id="at-timeline-guides" aria-hidden="true">
+            <div class="at-tg-header">
+              <div class="at-tg-rail"></div>
+              <span class="at-pg-t">t &minus; 2&Delta;t</span>
+              <span class="at-pg-t">t &minus; &Delta;t</span>
+              <span class="at-pg-t is-now">t (now)</span>
+            </div>
+            <div class="at-tg-row" style="top:19.5%">
+              <span class="at-tg-cam">Head</span>
+              <span class="at-tg-line"></span>
+            </div>
+            <div class="at-tg-row" style="top:44.0%">
+              <span class="at-tg-cam">L-Wrist</span>
+              <span class="at-tg-line"></span>
+            </div>
+            <div class="at-tg-row" style="top:68.5%">
+              <span class="at-tg-cam">R-Wrist</span>
+              <span class="at-tg-line"></span>
+            </div>
+          </div>
+
+          <aside class="at-detail-panel at-frames-panel" id="at-frames-panel" aria-label="Multi-camera temporal history details">
+            <button type="button" class="at-dp-x" data-close-focus aria-label="Close">&times;</button>
+            <span class="at-fp-kicker">Visual Input Stream</span>
+            <h4>Multi-Camera Video History</h4>
+            <p>
+              Synchronized frames from head and wrist cameras enter as a temporal sequence, letting the backbone perceive arm velocity, grasp timing, and occlusions directly from pixels.
+            </p>
+            <a class="at-fp-link" href="#res-videoqa" data-teaser-link>See synchronized multi-camera rollouts below &darr;</a>
+          </aside>
+
+          <!-- ELEMENT 2 EXPANDED LAYER: [STATE | MASK] × 3 -> CONCAT -> LINEAR TRAPEZOID -> EMBEDDINGS -->
+          <div class="at-prop-guides" id="at-prop-guides" aria-hidden="true">
+            <!-- Single clean timestep timeline (no duplicate timestamps on cards or below) -->
+            <div class="at-pg-header">
+              <div class="at-pg-rail"></div>
+              <span class="at-pg-t">t &minus; 2&Delta;t</span>
+              <span class="at-pg-t">t &minus; &Delta;t</span>
+              <span class="at-pg-t is-now">t (now)</span>
+            </div>
+
+            <!-- 3 companion Validity Mask cards that slide out from behind each State card -->
+            <div class="at-prop-mask" data-t="0">
+              <div class="apm-head"><span>Mask</span><em>{0,1}</em></div>
+              <div class="apm-bits">
+                <b class="is-1">1</b>
+                <b class="is-1">1</b>
+                <b class="is-1">1</b>
+                <b class="is-0">0</b>
+                <b class="is-0">0</b>
+              </div>
+            </div>
+            <div class="at-prop-mask" data-t="1">
+              <div class="apm-head"><span>Mask</span><em>{0,1}</em></div>
+              <div class="apm-bits">
+                <b class="is-1">1</b>
+                <b class="is-1">1</b>
+                <b class="is-0">0</b>
+                <b class="is-0">0</b>
+                <b class="is-0">0</b>
+              </div>
+            </div>
+            <div class="at-prop-mask" data-t="2">
+              <div class="apm-head"><span>Mask</span><em>{0,1}</em></div>
+              <div class="apm-bits">
+                <b class="is-1">1</b>
+                <b class="is-1">1</b>
+                <b class="is-1">1</b>
+                <b class="is-1">1</b>
+                <b class="is-0">0</b>
+              </div>
+            </div>
+
+            <!-- Architecture flow: [State || Mask] -> concat -> Linear Projection trapezoid -> State Embeddings -> Model -->
+            <svg class="at-pg-flow" viewBox="0 0 492 350" preserveAspectRatio="xMidYMin meet" role="img" aria-label="State and validity mask concatenation through shared linear projection into continuous state embeddings">
+              <defs>
+                <linearGradient id="atPgTrapFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="100%" stop-color="#ebf7f2"/>
+                </linearGradient>
+                <linearGradient id="atPgModelFill" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#0d2b21"/>
+                  <stop offset="100%" stop-color="#134232"/>
+                </linearGradient>
+                <filter id="atPgSoftShadow" x="-6%" y="-10%" width="112%" height="130%">
+                  <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0d231b" flood-opacity="0.08"/>
+                </filter>
+                <marker id="atPgArrow" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M1,1.2 L6.8,4 L1,6.8 Z" fill="#4f6d63"/>
+                </marker>
+                <marker id="atPgArrowGreen" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M1,1.2 L6.8,4 L1,6.8 Z" fill="#13946a"/>
+                </marker>
+              </defs>
+
+              <!-- Pair 0 wires: State (41) + Mask (119.5) -> concat (76, 46) -->
+              <path d="M41,4 C41,22 64,22 68,34" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M119.5,4 C119.5,22 88,22 84,34" fill="none" stroke="#13946a" stroke-width="1.8" stroke-linecap="round"/>
+              <g>
+                <rect x="34" y="34" width="84" height="24" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" filter="url(#atPgSoftShadow)"/>
+                <circle cx="47" cy="46" r="3" fill="#2563eb"/>
+                <text x="76" y="49.5" text-anchor="middle" fill="#1f2937" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">concat</text>
+                <circle cx="105" cy="46" r="3" fill="#13946a"/>
+              </g>
+              <line x1="76" y1="58" x2="76" y2="100" stroke="#4f6d63" stroke-width="1.6" marker-end="url(#atPgArrow)"/>
+
+              <!-- Pair 1 wires: State (211) + Mask (289.5) -> concat (246, 46) -->
+              <path d="M211,4 C211,22 234,22 238,34" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M289.5,4 C289.5,22 258,22 254,34" fill="none" stroke="#13946a" stroke-width="1.8" stroke-linecap="round"/>
+              <g>
+                <rect x="204" y="34" width="84" height="24" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" filter="url(#atPgSoftShadow)"/>
+                <circle cx="217" cy="46" r="3" fill="#2563eb"/>
+                <text x="246" y="49.5" text-anchor="middle" fill="#1f2937" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">concat</text>
+                <circle cx="275" cy="46" r="3" fill="#13946a"/>
+              </g>
+              <line x1="246" y1="58" x2="246" y2="100" stroke="#4f6d63" stroke-width="1.6" marker-end="url(#atPgArrow)"/>
+
+              <!-- Pair 2 wires: State (381) + Mask (459.5) -> concat (416, 46) -->
+              <path d="M381,4 C381,22 404,22 408,34" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M459.5,4 C459.5,22 428,22 424,34" fill="none" stroke="#13946a" stroke-width="1.8" stroke-linecap="round"/>
+              <g>
+                <rect x="374" y="34" width="84" height="24" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" filter="url(#atPgSoftShadow)"/>
+                <circle cx="387" cy="46" r="3" fill="#2563eb"/>
+                <text x="416" y="49.5" text-anchor="middle" fill="#1f2937" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">concat</text>
+                <circle cx="445" cy="46" r="3" fill="#13946a"/>
+              </g>
+              <line x1="416" y1="58" x2="416" y2="100" stroke="#4f6d63" stroke-width="1.6" marker-end="url(#atPgArrow)"/>
+
+              <!-- Shared Linear Projection Trapezoid -->
+              <path d="M 30,106 L 462,106 Q 475,106 468,117 L 430,172 Q 424,182 412,182 L 80,182 Q 68,182 62,172 L 24,117 Q 17,106 30,106 Z" fill="url(#atPgTrapFill)" stroke="#13946a" stroke-width="1.8" filter="url(#atPgSoftShadow)"/>
+              <text x="246" y="139" text-anchor="middle" fill="#0e1714" font-family="Space Grotesk, sans-serif" font-size="14.5" font-weight="700">Linear Projection</text>
+              <text x="246" y="159" text-anchor="middle" fill="#466359" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">Shared state encoder</text>
+
+              <!-- Downward arrows from trapezoid into 3 State Embeddings -->
+              <line x1="122" y1="182" x2="122" y2="216" stroke="#13946a" stroke-width="1.7" marker-end="url(#atPgArrowGreen)"/>
+              <line x1="246" y1="182" x2="246" y2="216" stroke="#13946a" stroke-width="1.7" marker-end="url(#atPgArrowGreen)"/>
+              <line x1="370" y1="182" x2="370" y2="216" stroke="#13946a" stroke-width="1.7" marker-end="url(#atPgArrowGreen)"/>
+
+              <!-- 3 State Embedding Tokens (e1, e2, e3) -->
+              <g filter="url(#atPgSoftShadow)">
+                <rect x="70" y="222" width="104" height="38" rx="10" fill="#f6fdf9" stroke="#13946a" stroke-width="1.5"/>
+                <text x="89" y="245" text-anchor="middle" fill="#0b5d42" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">e₁</text>
+                <rect x="105" y="232" width="8" height="18" rx="2.5" fill="#13946a" opacity="0.88"/>
+                <rect x="116" y="232" width="8" height="18" rx="2.5" fill="#2563eb" opacity="0.62"/>
+                <rect x="127" y="232" width="8" height="18" rx="2.5" fill="#13946a" opacity="0.34"/>
+                <rect x="138" y="232" width="8" height="18" rx="2.5" fill="#0f766e" opacity="0.78"/>
+                <rect x="149" y="232" width="8" height="18" rx="2.5" fill="#2563eb" opacity="0.44"/>
+                <rect x="160" y="232" width="6" height="18" rx="2.5" fill="#13946a" opacity="0.64"/>
+              </g>
+              <g filter="url(#atPgSoftShadow)">
+                <rect x="194" y="222" width="104" height="38" rx="10" fill="#f6fdf9" stroke="#13946a" stroke-width="1.5"/>
+                <text x="213" y="245" text-anchor="middle" fill="#0b5d42" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">e₂</text>
+                <rect x="229" y="232" width="8" height="18" rx="2.5" fill="#2563eb" opacity="0.76"/>
+                <rect x="240" y="232" width="8" height="18" rx="2.5" fill="#13946a" opacity="0.92"/>
+                <rect x="251" y="232" width="8" height="18" rx="2.5" fill="#0f766e" opacity="0.52"/>
+                <rect x="262" y="232" width="8" height="18" rx="2.5" fill="#13946a" opacity="0.40"/>
+                <rect x="273" y="232" width="8" height="18" rx="2.5" fill="#2563eb" opacity="0.82"/>
+                <rect x="284" y="232" width="6" height="18" rx="2.5" fill="#13946a" opacity="0.55"/>
+              </g>
+              <g filter="url(#atPgSoftShadow)">
+                <rect x="318" y="222" width="104" height="38" rx="10" fill="#f6fdf9" stroke="#13946a" stroke-width="1.5"/>
+                <text x="337" y="245" text-anchor="middle" fill="#0b5d42" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">e₃</text>
+                <rect x="353" y="232" width="8" height="18" rx="2.5" fill="#13946a" opacity="0.95"/>
+                <rect x="364" y="232" width="8" height="18" rx="2.5" fill="#0f766e" opacity="0.74"/>
+                <rect x="375" y="232" width="8" height="18" rx="2.5" fill="#2563eb" opacity="0.86"/>
+                <rect x="386" y="232" width="8" height="18" rx="2.5" fill="#13946a" opacity="0.62"/>
+                <rect x="397" y="232" width="8" height="18" rx="2.5" fill="#0f766e" opacity="0.38"/>
+                <rect x="408" y="232" width="6" height="18" rx="2.5" fill="#2563eb" opacity="0.78"/>
+              </g>
+
+              <!-- Arrows from State Embeddings into Model -->
+              <line x1="122" y1="260" x2="122" y2="288" stroke="#13946a" stroke-width="1.7" marker-end="url(#atPgArrowGreen)"/>
+              <line x1="246" y1="260" x2="246" y2="288" stroke="#13946a" stroke-width="1.7" marker-end="url(#atPgArrowGreen)"/>
+              <line x1="370" y1="260" x2="370" y2="288" stroke="#13946a" stroke-width="1.7" marker-end="url(#atPgArrowGreen)"/>
+
+              <!-- Target Model Block (switches cleanly between VLM Backbone & Action Expert) -->
+              <g filter="url(#atPgSoftShadow)">
+                <rect x="70" y="294" width="352" height="46" rx="12" fill="url(#atPgModelFill)"/>
+                <g class="at-pg-target-vlm">
+                  <text x="246" y="314" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="700">State Embeddings &rarr; VLM Backbone</text>
+                  <text x="246" y="330" text-anchor="middle" fill="rgba(255,255,255,0.78)" font-family="JetBrains Mono, monospace" font-size="9.6" font-weight="500">Continuous state tokens in multimodal sequence</text>
+                </g>
+                <g class="at-pg-target-expert">
+                  <text x="246" y="314" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="700">State Embeddings &rarr; Action Expert</text>
+                  <text x="246" y="330" text-anchor="middle" fill="rgba(255,255,255,0.78)" font-family="JetBrains Mono, monospace" font-size="9.6" font-weight="500">Continuous state tokens conditioning denoising</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <aside class="at-detail-panel at-proprio-panel" id="at-proprio-panel" aria-label="Proprioception and validity mask details">
+            <button type="button" class="at-dp-x" data-close-focus aria-label="Close">&times;</button>
+            <span class="at-fp-kicker">Proprioception &amp; Validity Masks</span>
+            <h4>Unified 128D Robot State</h4>
+            <p>
+              At each timestep, robot proprioception maps into a shared <strong>128D layout</strong> and is concatenated with its binary <strong>validity mask</strong> (<code>1</code> for active joints, <code>0</code> for unused slots). A shared linear projection encodes each pair into a continuous state embedding fed directly into both the VLM and Action Expert.
+            </p>
+            <a class="at-fp-link" href="#unified-actions" data-teaser-link>Explore the 128D Unified Action Space below &darr;</a>
+          </aside>
+
+          <!-- ELEMENT 3 EXPANDED LAYER: META QUALITY CONDITIONING + LIVE LOOPING REAL WCM CHARTS -->
+          <div class="at-meta-guides" id="at-meta-guides">
+            <div class="at-mg-phases" role="group" aria-label="Episode quality moment">
+              <button type="button" class="at-mg-btn" data-wcm-phase="approach" aria-pressed="false">
+                <span>Approach</span>
+                <small>★★★★☆ · normal</small>
+              </button>
+              <button type="button" class="at-mg-btn is-low" data-wcm-phase="miss" aria-pressed="false">
+                <span>Missed grasp</span>
+                <small>★★☆☆☆ · drop</small>
+              </button>
+              <button type="button" class="at-mg-btn is-high" data-wcm-phase="recovery" aria-pressed="true">
+                <span>Recovery</span>
+                <small>★★★★★ · retry</small>
+              </button>
+            </div>
+
+            <!-- Real WCM Progress & Quality dual-panel chart with continuous playhead -->
+            <div class="at-mg-chart-card" id="at-wcm-stage">
+              <div class="at-mg-plot">
+                <div class="at-mg-plot-head">
+                  <strong>Value Function</strong>
+                  <span class="at-mg-readout" id="at-wcm-val-readout">Normal progress</span>
+                </div>
+                <svg class="at-mg-svg" viewBox="0 0 420 82" role="img" aria-label="World Critic Model value function curve">
+                  <line x1="24" y1="22" x2="404" y2="22" stroke="#ebe7dc" stroke-width="1" stroke-dasharray="3 3"/>
+                  <line x1="24" y1="48" x2="404" y2="48" stroke="#ebe7dc" stroke-width="1" stroke-dasharray="3 3"/>
+                  <line x1="24" y1="74" x2="404" y2="74" stroke="#d8d4c8" stroke-width="1"/>
+                  <rect x="218" y="8" width="44" height="66" rx="4" fill="rgba(220,38,38,0.07)"/>
+                  <path d="M24.6,60.8 L30.5,58.0 L36.3,58.6 L42.2,58.3 L48.0,57.2 L53.9,56.9 L59.7,56.9 L65.7,55.0 L71.5,54.7 L77.3,52.1 L83.2,48.2 L89.0,48.4 L94.9,51.3 L100.7,51.3 L106.6,51.3 L112.4,50.7 L118.3,49.0 L124.1,48.4 L130.0,47.3 L135.8,47.9 L141.7,49.9 L147.5,51.0 L153.3,49.0 L159.2,47.6 L165.0,47.9 L170.9,47.9 L176.8,47.6 L182.7,46.2 L188.5,45.0 L194.4,44.5 L200.2,43.9 L206.1,43.9 L211.9,43.7 L217.7,41.7 L223.6,40.5 L229.4,50.2 L235.3,62.5 L241.1,64.8 L247.0,59.7 L252.8,46.8 L258.7,39.2 L264.5,38.1 L270.4,36.9 L276.2,36.3 L282.1,35.5 L288.0,35.5 L293.8,35.5 L299.7,34.9 L305.5,34.4 L311.4,33.8 L317.2,33.3 L323.1,32.7 L328.9,31.5 L334.8,31.0 L340.6,31.0 L348.4,29.3 L356.2,25.4 L362.1,23.1 L368.6,22.5 L374.4,22.0 L380.2,18.6 L386.1,14.9 L391.9,13.0 L398.5,12.4 L403.6,11.5" fill="none" stroke="#1d3547" stroke-width="2.2" stroke-linecap="round"/>
+                  <line id="at-wcm-v-cur" x1="24.6" y1="8" x2="24.6" y2="74" stroke="#13946a" stroke-width="1.6" stroke-dasharray="3 2"/>
+                  <circle id="at-wcm-v-dot" cx="24.6" cy="60.8" r="4.2" fill="#13946a" stroke="#ffffff" stroke-width="1.6"/>
+                </svg>
+              </div>
+
+              <div class="at-mg-plot">
+                <div class="at-mg-plot-head">
+                  <strong>Action Quality</strong>
+                  <div class="at-pg-legend">
+                    <span><i style="background:#13946a"></i>Progress</span>
+                    <span><i style="background:#dc2626"></i>Regression</span>
+                  </div>
+                </div>
+                <svg class="at-mg-svg" id="at-wcm-adv-svg" viewBox="0 0 420 82" role="img" aria-label="World Critic Model action quality with negative dip and positive recovery">
+                  <line x1="24" y1="43.3" x2="404" y2="43.3" stroke="#9aa39f" stroke-width="1.1" stroke-dasharray="4 3"/>
+                  <text x="19" y="46.3" text-anchor="end" fill="#87918c" font-size="9">0</text>
+                  <path d="M167.7,43.3 L173.5,53.3 L179.4,58.7 L185.2,57.6 L191.1,49.2 L196.9,43.3 Z" fill="rgba(220,38,38,0.2)"/>
+                  <path d="M226.1,43.3 L232.1,24.3 L237.9,17.5 L243.8,18.0 L249.6,25.5 L255.5,35.4 L261.3,38.4 L284.7,38.4 L297.0,34.7 L320.4,30.8 L343.3,26.7 L371.8,24.8 L402.8,25.6 L402.8,43.3 Z" fill="rgba(19,148,106,0.18)"/>
+                  <path d="M24.6,31.9 L30.5,35.4 L36.3,37.2 L42.8,37.2 L48.7,38.4 L54.5,37.2 L60.4,35.9 L66.3,37.2 L72.8,37.2 L78.6,41.5 L84.5,45.8 L90.3,44.0 L96.2,40.2 L102.0,40.2 L107.9,40.2 L113.7,40.9 L119.5,41.5 L125.4,41.5 L131.2,40.9 L137.1,39.7 L142.9,38.1 L148.9,37.7 L154.7,38.4 L160.6,37.2 L167.7,40.9 L173.5,53.3 L179.4,58.7 L185.2,57.6 L191.1,49.2 L196.9,40.2 L202.8,37.7 L208.6,37.2 L214.5,37.5 L220.3,39.0 L226.1,36.6 L232.1,24.3 L237.9,17.5 L243.8,18.0 L249.6,25.5 L255.5,35.4 L261.3,38.4 L267.2,38.4 L273.0,39.0 L278.9,40.0 L284.7,38.4 L291.2,36.6 L297.0,34.7 L302.9,33.2 L308.7,32.9 L314.6,32.9 L320.4,30.8 L326.4,27.9 L332.2,27.3 L338.0,26.7 L343.3,26.7 L348.4,26.7 L355.6,26.7 L364.0,27.3 L371.8,24.8 L380.2,25.1 L389.4,27.3 L399.2,26.1 L402.8,25.6" fill="none" stroke="#13946a" stroke-width="2.2" stroke-linecap="round"/>
+                  <line id="at-wcm-a-cur" x1="24.6" y1="8" x2="24.6" y2="74" stroke="#13946a" stroke-width="1.6" stroke-dasharray="3 2"/>
+                  <circle id="at-wcm-a-dot" cx="24.6" cy="31.9" r="4.4" fill="#13946a" stroke="#ffffff" stroke-width="1.6"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <aside class="at-detail-panel at-meta-panel" id="at-meta-panel" aria-label="Quality conditioning and metadata details">
+            <button type="button" class="at-dp-x" data-close-focus aria-label="Close">&times;</button>
+            <span class="at-fp-kicker">Quality Conditioning &amp; Metadata</span>
+            <h4>Scoring Data Quality with World Critic</h4>
+            <p>
+              A <strong>World Critic Model (WCM)</strong> scores dense task progress and step quality across every demonstration. Conditioning on these quality ratings lets GreenVLA 2.0 learn from imperfect episodes and corrective retries without imitating mistakes.
+            </p>
+            <a class="at-fp-link" href="#data-quality" data-teaser-link>See World Critic rollouts below &darr;</a>
+          </aside>
+
+          <!-- ELEMENT 4 EXPANDED LAYER: IMAGE QA GALLERY (Spatial & Grounding) -->
+          <div class="at-gallery-stage at-l1-stage" id="at-l1-stage">
+            <div class="at-gal-tabs" role="tablist" aria-label="Image QA tasks">
+              <button type="button" class="at-gal-tab" data-gal="l1" data-idx="0" aria-selected="true">Bounding Boxes</button>
+              <button type="button" class="at-gal-tab" data-gal="l1" data-idx="1" aria-selected="false">Pointing</button>
+              <button type="button" class="at-gal-tab" data-gal="l1" data-idx="2" aria-selected="false">3D Spatial QA</button>
+              <button type="button" class="at-gal-tab" data-gal="l1" data-idx="3" aria-selected="false">Scene Captioning</button>
+            </div>
+            <div class="at-gal-viewport" id="at-l1-viewport">
+              <!-- Slide 0: Bounding Boxes -->
+              <div class="at-gal-slide is-cur">
+                <div class="at-gal-media">
+                  <svg viewBox="0 0 768 512" role="img" aria-label="Black cable localized with bounding box">
+                    <image href="media/research/jpg/1b4455f83b3a17b0.jpg" width="768" height="512" preserveAspectRatio="xMidYMid slice"/>
+                    <rect x="289.8" y="71.2" width="43.8" height="73.8" fill="rgba(255,215,106,0.16)" stroke="#191713" stroke-width="6"/>
+                    <rect x="289.8" y="71.2" width="43.8" height="73.8" fill="none" stroke="#ffd76a" stroke-width="3"/>
+                  </svg>
+                </div>
+                <div class="at-gal-qa">
+                  <div><b>Q:</b> Locate every black cable in the image.</div>
+                  <div><b class="is-ans">A:</b> <code>BBox [377, 139, 434, 283]</code></div>
+                </div>
+              </div>
+              <!-- Slide 1: Pointing & Free Space -->
+              <div class="at-gal-slide">
+                <div class="at-gal-media">
+                  <svg viewBox="0 0 384 300" role="img" aria-label="Free-space pointing right of the black box">
+                    <image href="media/research/webp/5245f31fc91335ea.webp" width="384" height="300" preserveAspectRatio="xMidYMid slice"/>
+                    <circle cx="231" cy="155" r="10" fill="rgba(255,216,117,0.3)" stroke="#ffd875" stroke-width="2.5"/>
+                    <circle cx="231" cy="155" r="4.5" fill="#ffd875" stroke="#161d19" stroke-width="2"/>
+                  </svg>
+                </div>
+                <div class="at-gal-qa">
+                  <div><b>Q:</b> Where is a free spot to the right of the black box?</div>
+                  <div><b class="is-ans">A:</b> <code>Point [601, 516]</code></div>
+                </div>
+              </div>
+              <!-- Slide 2: 3D Spatial Depth -->
+              <div class="at-gal-slide">
+                <div class="at-gal-media">
+                  <img src="media/l1/l1_00.webp" alt="Three numbered regions for depth ordering" />
+                </div>
+                <div class="at-gal-qa">
+                  <div><b>Q:</b> Sort the depths of marked regions 1, 2, and 3 from closest to farthest.</div>
+                  <div><b class="is-ans">A:</b> <code>3-1-2</code> (Smallest → Largest)</div>
+                </div>
+              </div>
+              <!-- Slide 3: Scene Captioning -->
+              <div class="at-gal-slide">
+                <div class="at-gal-media">
+                  <img src="media/research/webp/d8d452fca85569f8.webp" alt="Robot arm holding a brush in front of a canvas" />
+                </div>
+                <div class="at-gal-qa">
+                  <div><b>Q:</b> Describe the embodied scene and active tool.</div>
+                  <div><b class="is-ans">A:</b> Metallic robot arm extends a blue-tipped brush toward a black easel canvas above a paint palette.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="at-detail-panel at-l1-panel" id="at-l1-panel" aria-label="Spatial reasoning and grounding details">
+            <button type="button" class="at-dp-x" data-close-focus aria-label="Close">&times;</button>
+            <span class="at-fp-kicker">Image Understanding · VLM Data</span>
+            <h4>Spatial Reasoning &amp; Visual Grounding</h4>
+            <p>
+              Co-training on 88M image tasks teaches the VLM backbone object bounding boxes, affordance pointing, 3D depth ordering, and embodied scene descriptions — anchoring every control command in accurate geometry.
+            </p>
+            <a class="at-fp-link" href="#res-vlm" data-teaser-link>See VLM spatial benchmark scores below &darr;</a>
+          </aside>
+
+          <!-- ELEMENT 5 EXPANDED LAYER: VIDEO QA GALLERY (Subtasks, Planning, State QA, Action Description) -->
+          <div class="at-gallery-stage at-vqa-stage" id="at-vqa-stage">
+            <div class="at-gal-tabs" role="tablist" aria-label="Video QA tasks">
+              <button type="button" class="at-gal-tab" data-gal="vqa" data-idx="0" aria-selected="true">Timestamps</button>
+              <button type="button" class="at-gal-tab" data-gal="vqa" data-idx="1" aria-selected="false">Next Subtask</button>
+              <button type="button" class="at-gal-tab" data-gal="vqa" data-idx="2" aria-selected="false">State QA</button>
+              <button type="button" class="at-gal-tab" data-gal="vqa" data-idx="3" aria-selected="false">Action Caption</button>
+            </div>
+            <div class="at-gal-viewport" id="at-vqa-viewport">
+              <!-- Slide 0: Timestamped Subtask Segmentation -->
+              <div class="at-gal-slide is-cur">
+                <div class="at-vqa-card-viz">
+                  <div class="at-vqa-frames">
+                    <div><img src="media/arch_frames/cam0_t0.jpg?v=2" alt="" /><span>0–4s</span></div>
+                    <div><img src="media/arch_frames/cam0_t1.jpg?v=2" alt="" /><span>4–7s</span></div>
+                    <div><img src="media/arch_frames/cam0_t2.jpg?v=2" alt="" /><span>7–11s</span></div>
+                  </div>
+                  <div class="at-vqa-track">
+                    <span class="vt1">Approach shelf</span>
+                    <span class="vt2">Grasp tumbler</span>
+                    <span class="vt3">Lift &amp; turn</span>
+                  </div>
+                </div>
+                <div class="at-gal-qa">
+                  <div><b>Q:</b> Segment this multi-camera clip into timestamped subtasks.</div>
+                  <div><b class="is-ans">A:</b> <code>[0–4s]</code> Approach · <code>[4–7s]</code> Grasp green tumbler · <code>[7–11s]</code> Lift</div>
+                </div>
+              </div>
+              <!-- Slide 1: Next Subtask Prediction -->
+              <div class="at-gal-slide">
+                <div class="at-vqa-card-viz">
+                  <div class="at-vqa-next-flow">
+                    <div class="vn-past">
+                      <img src="media/arch_frames/cam0_t2.jpg?v=2" alt="" />
+                      <div><small>Observed prefix</small><strong>Picked tumbler from shelf</strong></div>
+                    </div>
+                    <div class="vn-arrow">&rarr;</div>
+                    <div class="vn-pred">
+                      <small>Predicted next step</small>
+                      <strong>Carry tumbler to counter &amp; place in bag</strong>
+                    </div>
+                  </div>
+                </div>
+                <div class="at-gal-qa">
+                  <div><b>Q:</b> Given this video prefix, predict the next action to execute.</div>
+                  <div><b class="is-ans">A:</b> Carry the green tumbler to the table and place it into the order bag.</div>
+                </div>
+              </div>
+              <!-- Slide 2: State Change / Video QA -->
+              <div class="at-gal-slide">
+                <div class="at-vqa-card-viz">
+                  <div class="at-vqa-qa-box">
+                    <img src="media/arch_frames/cam2_t1.jpg?v=2" alt="" />
+                    <div class="at-vqa-qa-meta">
+                      <span class="vq-badge">State transition detected · t = 5.8s</span>
+                      <strong>Right hand closes around green tumbler and lifts it off the white shelf.</strong>
+                    </div>
+                  </div>
+                </div>
+                <div class="at-gal-qa">
+                  <div><b>Q:</b> During which visible action does the object state change?</div>
+                  <div><b class="is-ans">A:</b> The right gripper secures the green tumbler and lifts it clear of the shelf.</div>
+                </div>
+              </div>
+              <!-- Slide 3: Clip Action Description -->
+              <div class="at-gal-slide">
+                <div class="at-vqa-card-viz">
+                  <div class="at-vqa-qa-box">
+                    <img src="media/arch_frames/cam2_t2.jpg?v=2" alt="Right wrist lifting green tumbler from shelf" />
+                    <div class="at-vqa-qa-meta">
+                      <span class="vq-badge">Clip Action Description</span>
+                      <strong>Right hand closes around the green tumbler and lifts it smoothly off the shelf.</strong>
+                    </div>
+                  </div>
+                </div>
+                <div class="at-gal-qa">
+                  <div><b>Q:</b> Describe the visible action in this clip.</div>
+                  <div><b class="is-ans">A:</b> The robot extends its right hand, grasps the green tumbler, and lifts it from the shelf.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="at-detail-panel at-vqa-panel" id="at-vqa-panel" aria-label="Video subtask and QA details">
+            <button type="button" class="at-dp-x" data-close-focus aria-label="Close">&times;</button>
+            <span class="at-fp-kicker">Temporal Understanding · VideoQA</span>
+            <h4>Subtasks, Planning &amp; Video QA</h4>
+            <p>
+              Trained on 67M video examples, the VLM segments long rollouts into timestamped subtasks, predicts what happens next, tracks object state changes, and describes visible manipulation actions across cameras.
+            </p>
+            <a class="at-fp-link" href="#res-videoqa" data-teaser-link>See live video subtask annotations below &darr;</a>
+          </aside>
+
+          <!-- THE 9 REAL LIVE IMAGE CARDS (3 cameras × 3 synchronized historical frames from alpha-010-tumbler) -->
+          <div class="at-live-frame" data-cam="0" data-t="0" title="Head camera · t − 2Δt">
+            <img src="media/arch_frames/cam0_t0.jpg?v=2" alt="Head camera at t minus 2 delta t" />
+          </div>
+          <div class="at-live-frame" data-cam="0" data-t="1" title="Head camera · t − Δt">
+            <img src="media/arch_frames/cam0_t1.jpg?v=2" alt="Head camera at t minus delta t" />
+          </div>
+          <div class="at-live-frame is-front" data-cam="0" data-t="2" title="Head camera · current frame t">
+            <img src="media/arch_frames/cam0_t2.jpg?v=2" alt="Head camera at current time t" />
+            <span class="alf-cam">Head</span>
+          </div>
+
+          <div class="at-live-frame" data-cam="1" data-t="0" title="Left wrist camera · t − 2Δt">
+            <img src="media/arch_frames/cam1_t0.jpg?v=2" alt="Left wrist camera at t minus 2 delta t" />
+          </div>
+          <div class="at-live-frame" data-cam="1" data-t="1" title="Left wrist camera · t − Δt">
+            <img src="media/arch_frames/cam1_t1.jpg?v=2" alt="Left wrist camera at t minus delta t" />
+          </div>
+          <div class="at-live-frame is-front" data-cam="1" data-t="2" title="Left wrist camera · current frame t">
+            <img src="media/arch_frames/cam1_t2.jpg?v=2" alt="Left wrist camera at current time t" />
+            <span class="alf-cam">L-Wrist</span>
+          </div>
+
+          <div class="at-live-frame" data-cam="2" data-t="0" title="Right wrist camera · t − 2Δt">
+            <img src="media/arch_frames/cam2_t0.jpg?v=2" alt="Right wrist camera at t minus 2 delta t" />
+          </div>
+          <div class="at-live-frame" data-cam="2" data-t="1" title="Right wrist camera · t − Δt">
+            <img src="media/arch_frames/cam2_t1.jpg?v=2" alt="Right wrist camera at t minus delta t" />
+          </div>
+          <div class="at-live-frame is-front" data-cam="2" data-t="2" title="Right wrist camera · current frame t">
+            <img src="media/arch_frames/cam2_t2.jpg?v=2" alt="Right wrist camera at current time t" />
+            <span class="alf-cam">R-Wrist</span>
+          </div>
+
+          <!-- THE 3 REAL LIVE PROPRIO STATE CARDS (stacked right after Frames -> glide into [State | Mask] pairs!) -->
+          <div class="at-live-prop" data-t="0" title="Proprioception state · t − 2Δt">
+            <div class="alp-head"><span>State</span><em>128D</em></div>
+            <div class="alp-vec" aria-hidden="true">
+              <div class="alp-row"><i style="width:52%;background:#2563eb"></i></div>
+              <div class="alp-row"><i style="width:84%;background:#c27803"></i></div>
+              <div class="alp-row"><i style="width:46%;background:#13946a"></i></div>
+              <div class="alp-row is-off"></div>
+              <div class="alp-row is-off"></div>
+            </div>
+          </div>
+          <div class="at-live-prop" data-t="1" title="Proprioception state · t − Δt">
+            <div class="alp-head"><span>State</span><em>128D</em></div>
+            <div class="alp-vec" aria-hidden="true">
+              <div class="alp-row"><i style="width:74%;background:#2563eb"></i></div>
+              <div class="alp-row"><i style="width:60%;background:#c27803"></i></div>
+              <div class="alp-row is-off"></div>
+              <div class="alp-row is-off"></div>
+              <div class="alp-row is-off"></div>
+            </div>
+          </div>
+          <div class="at-live-prop is-front" data-t="2" title="Proprioception state · current t">
+            <span class="alp-front-title">Proprio</span>
+            <div class="alp-head"><span>State</span><em>128D</em></div>
+            <div class="alp-vec" aria-hidden="true">
+              <div class="alp-row"><i style="width:88%;background:#2563eb"></i></div>
+              <div class="alp-row"><i style="width:24%;background:#c27803"></i></div>
+              <div class="alp-row"><i style="width:68%;background:#13946a"></i></div>
+              <div class="alp-row"><i style="width:58%;background:#6366f1"></i></div>
+              <div class="alp-row is-off"></div>
+            </div>
+          </div>
+
+          <!-- THE 3 REAL LIVE PROPRIO CARDS FOR ACTION EXPERT (fly out from the right stack!) -->
+          <div class="at-live-prop at-live-prop-r" data-t="0" title="Action Expert proprioception · t − 2Δt">
+            <div class="alp-head"><span>State</span><em>128D</em></div>
+            <div class="alp-vec" aria-hidden="true">
+              <div class="alp-row"><i style="width:52%;background:#2563eb"></i></div>
+              <div class="alp-row"><i style="width:84%;background:#c27803"></i></div>
+              <div class="alp-row"><i style="width:46%;background:#13946a"></i></div>
+              <div class="alp-row is-off"></div>
+              <div class="alp-row is-off"></div>
+            </div>
+          </div>
+          <div class="at-live-prop at-live-prop-r" data-t="1" title="Action Expert proprioception · t − Δt">
+            <div class="alp-head"><span>State</span><em>128D</em></div>
+            <div class="alp-vec" aria-hidden="true">
+              <div class="alp-row"><i style="width:74%;background:#2563eb"></i></div>
+              <div class="alp-row"><i style="width:60%;background:#c27803"></i></div>
+              <div class="alp-row is-off"></div>
+              <div class="alp-row is-off"></div>
+              <div class="alp-row is-off"></div>
+            </div>
+          </div>
+          <div class="at-live-prop at-live-prop-r is-front" data-t="2" title="Action Expert proprioception · current t">
+            <span class="alp-front-title">Proprio</span>
+            <div class="alp-head"><span>State</span><em>128D</em></div>
+            <div class="alp-vec" aria-hidden="true">
+              <div class="alp-row"><i style="width:88%;background:#2563eb"></i></div>
+              <div class="alp-row"><i style="width:24%;background:#c27803"></i></div>
+              <div class="alp-row"><i style="width:68%;background:#13946a"></i></div>
+              <div class="alp-row"><i style="width:58%;background:#6366f1"></i></div>
+              <div class="alp-row is-off"></div>
+            </div>
+          </div>
+
+          <!-- THE LIVE META QUALITY CARD (5 lit stars by default, uniform scale, smooth white shimmer on hover!) -->
+          <div class="at-live-meta" id="at-live-meta" title="Quality &amp; control metadata">
+            <span class="alm-label">meta</span>
+            <div class="alm-stars" id="alm-stars" aria-label="Quality rating">
+              <span class="alm-star is-lit">★</span>
+              <span class="alm-star is-lit">★</span>
+              <span class="alm-star is-lit">★</span>
+              <span class="alm-star is-lit">★</span>
+              <span class="alm-star is-lit">★</span>
+            </div>
+            <span class="alm-badge" id="alm-badge">quality · mode</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="spec-strip">
+        <div class="spec-item">
+          <div class="spec-box-head">
+            <strong>GreenVLA 2.0 Lite</strong>
+            <span class="spec-tag">1.5B</span>
+          </div>
+          <p>Compact model for fast closed-loop deployment on edge platforms, delivery robots, and lightweight control.</p>
+        </div>
+        <div class="spec-item">
+          <div class="spec-box-head">
+            <strong>GreenVLA 2.0</strong>
+            <span class="spec-tag">5B</span>
+          </div>
+          <p>Flagship model for complex whole-body humanoid manipulation, multi-step reasoning, and autonomous driving.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PRETRAINING DATA -->
+    <section class="sec" id="data">
+      <div class="sec-header">
+        <span class="sec-kicker">03 · Pretraining Data</span>
+        <h2>Multi-Embodiment Corpus &amp; Unified Action Space</h2>
+        <p class="sec-lead">
+          Nearly 60,000 hours of physical demonstrations spanning autonomous driving, egocentric human video, wearable UMI grippers, tabletop manipulators, and full-body humanoids — unified into a single pretraining stream.
+        </p>
+      </div>
+
+      <!-- 3.1 Interactive 3D Data Sphere + Live Preview + Proportional Treemap -->
+      <div class="corpus-block" id="corpus-sec">
+        <div class="sphere-grid">
+          <div class="sphere-stage">
+            <canvas id="corpus-sphere-canvas" width="520" height="486" tabindex="0" aria-label="3D rotatable multi-embodiment corpus sphere"></canvas>
+            <div class="sphere-meta-bar">
+              <span><strong>~60K h</strong> · 8 domains</span>
+              <span id="sphere-active-lbl" class="tabular">All domains</span>
+            </div>
+          </div>
+
+          <div class="sphere-side">
+            <div class="sphere-preview">
+              <div class="sphere-preview-media">
+                <video id="sphere-preview-video" src="media/sphere/car_0.mp4" poster="media/sphere/car_poster.jpg" muted loop playsinline autoplay preload="metadata"></video>
+              </div>
+              <div class="sphere-preview-info">
+                <div class="sphere-preview-head">
+                  <span class="sphere-preview-tag" id="sphere-pv-domain"><i style="background:#245e48"></i> Vehicles</span>
+                  <span class="sphere-preview-hrs tabular" id="sphere-pv-hrs">27,054.1 h</span>
+                </div>
+                <div class="sphere-preview-title" id="sphere-pv-title">nuPlan</div>
+                <div class="sphere-preview-sub" id="sphere-pv-desc">Multi-camera urban and highway driving logs aligned into ego-base motion channels.</div>
+              </div>
+            </div>
+
+            <!-- Training Sampling Weights Treemap (area proportional to training sampling weight) -->
+            <div class="corpus-allocation" aria-labelledby="sampling-legend-title">
+              <div class="corpus-allocation-head">
+                <h3 id="sampling-legend-title">Pretraining sampling weights</h3>
+              </div>
+              <div class="corpus-treemap" id="corpus-treemap" role="group" aria-label="Pretraining sampling weights by domain">
+                <div class="tm-col" style="flex:35.057">
+                  <button type="button" class="tm-tile" data-dom="ego" data-hours="15,646.9" aria-pressed="false" style="--tm-c:#ae8543;flex:20.296">
+                    <span class="tm-name">Egocentric</span>
+                    <strong class="tm-share tabular">20.3%</strong>
+                  </button>
+                  <button type="button" class="tm-tile" data-dom="umi" data-hours="9,181.4" aria-pressed="false" style="--tm-c:#557b92;flex:14.761">
+                    <span class="tm-name">UMI systems</span>
+                    <strong class="tm-share tabular">14.8%</strong>
+                  </button>
+                </div>
+                <div class="tm-col" style="flex:31.744">
+                  <button type="button" class="tm-tile" data-dom="semi" data-hours="3,905.1" aria-pressed="false" style="--tm-c:#a4523d;flex:18.542">
+                    <span class="tm-name">Semi-humanoids</span>
+                    <strong class="tm-share tabular">18.5%</strong>
+                  </button>
+                  <button type="button" class="tm-tile" data-dom="bimanual" data-hours="2,023.6" aria-pressed="false" style="--tm-c:#687647;flex:13.202">
+                    <span class="tm-name">Bimanual arms</span>
+                    <strong class="tm-share tabular">13.2%</strong>
+                  </button>
+                </div>
+                <div class="tm-col" style="flex:33.198">
+                  <button type="button" class="tm-tile" data-dom="car" data-hours="27,054.1" aria-pressed="false" style="--tm-c:#245e48;flex:13.125">
+                    <span class="tm-name">Vehicles</span>
+                    <strong class="tm-share tabular">13.1%</strong>
+                  </button>
+                  <button type="button" class="tm-tile" data-dom="humanoid" data-hours="1,073.5" aria-pressed="false" style="--tm-c:#81669a;flex:13.02">
+                    <span class="tm-name">Humanoids</span>
+                    <strong class="tm-share tabular">13.0%</strong>
+                  </button>
+                  <button type="button" class="tm-tile tm-compact" data-dom="single" data-hours="993.8" aria-pressed="false" style="--tm-c:#45867e;flex:5.178">
+                    <span class="tm-name">Single-arm</span>
+                    <strong class="tm-share tabular">5.2%</strong>
+                  </button>
+                  <button type="button" class="tm-tile tm-compact" data-dom="dog" data-hours="50.2" aria-pressed="false" style="--tm-c:#252d37;flex:1.875">
+                    <span class="tm-name">Delivery robots</span>
+                    <strong class="tm-share tabular">1.9%</strong>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.2 Corpus Diversity: Environments, Action Skills & Object Categories -->
+      <div class="data-sub" id="corpus-diversity">
+        <div class="sub-header">
+          <span class="sub-kicker">3.2 · Corpus Diversity</span>
+          <h3>Environments, Action Skills &amp; Object Categories</h3>
+          <p>
+            Generalist policies need more than raw scale — they require broad coverage across scenes, manipulation skills, and everyday objects. Our pretraining mixture brings together diverse indoor and outdoor environments with a rich long tail of contact-rich behaviors.
+          </p>
+        </div>
+
+        <div class="div-grid" id="div-explorer">
+          <!-- Left: Interactive 2-Ring Sunburst (Environments -> Primary Skills) -->
+          <div class="div-card div-sun-card">
+            <div class="div-card-head">
+              <div>
+                <h4>Environment &rarr; Skill Taxonomy</h4>
+                <p>Sampling share across the pretraining mixture</p>
+              </div>
+            </div>
+
+            <div class="div-sun-layout">
+              <div class="div-sun-wrap">
+                <svg id="div-sunburst-svg" viewBox="0 0 320 320" role="img" aria-label="Interactive two-ring sunburst of pretraining environments and skills"></svg>
+                <div class="div-sun-center" id="div-sun-center" aria-live="polite">
+                  <strong class="tabular">100%</strong>
+                  <span>6 Environments</span>
+                  <small>70 datasets</small>
+                </div>
+              </div>
+              <ul class="div-sun-legend" id="div-sun-legend" aria-label="Environment shares"></ul>
+            </div>
+          </div>
+
+          <!-- Right: DROID-Style Long-Tail Distribution (Skills vs Object Categories) -->
+          <div class="div-card div-bar-card">
+            <div class="div-card-head">
+              <div>
+                <h4 id="div-bar-title">Action Skill Long Tail</h4>
+                <p id="div-bar-sub">Task diversity across manipulation skill families</p>
+              </div>
+              <div class="div-seg" role="tablist" aria-label="Distribution view">
+                <button type="button" class="div-seg-btn is-active" data-div-mode="verbs" role="tab" aria-selected="true">Skills</button>
+                <button type="button" class="div-seg-btn" data-div-mode="objects" role="tab" aria-selected="false">Objects</button>
+              </div>
+            </div>
+
+            <div class="div-bars" id="div-bars" role="list"></div>
+          </div>
+        </div>
+
+        <!-- Live Sampled Real Instructions Bar -->
+        <div class="div-samples" id="div-samples" aria-live="polite">
+          <div class="div-samples-head">
+            <span class="div-samples-badge" id="div-samples-badge">Kitchen &amp; Dining · 21.1%</span>
+            <span class="div-samples-note">Representative task instructions from the pretraining corpus</span>
+          </div>
+          <div class="div-samples-list" id="div-samples-list"></div>
+        </div>
+      </div>
+
+      <!-- 3.3 Unified Action Space -->
+      <div class="data-sub" id="unified-actions">
+        <div class="sub-header">
+          <span class="sub-kicker">3.3 · Unified Action Space</span>
+          <h3>Shared Action Channels Across All 8 Embodiment Families</h3>
+          <p>
+            Designing a unified 128D action interface was a central focus of GreenVLA 2.0, enabling skill transfer across heterogeneous embodiments — from tabletop arms and human demonstrations to full-body humanoids and vehicles. Each row below marks the active semantic channels supervised for that embodiment family while masking unavailable degrees of freedom, with tailored per-slot normalization matching the distinct scales and dynamics of joints, Cartesian poses, hands, and mobile bases.
+          </p>
+        </div>
+
+        <figure class="uas-matrix-card" id="action-slots">
+          <div class="slot-pan" tabindex="0" role="region" aria-label="Compact unified action channels across 8 embodiment families">
+            <table class="uas-matrix-table">
+              <thead>
+                <tr class="uas-group-row">
+                  <th scope="col" rowspan="2" class="uas-corner-th" style="vertical-align:bottom;padding-bottom:8px">Embodiment</th>
+                  <th scope="colgroup" colspan="5" class="uas-grp-th">Left Arm &amp; Hand</th>
+                  <th scope="colgroup" colspan="5" class="uas-grp-th">Right Arm &amp; Hand</th>
+                  <th scope="colgroup" colspan="3" class="uas-grp-th">Whole Body &amp; Base</th>
+                </tr>
+                <tr class="uas-sub-row">
+                  <th scope="col" class="uas-col-th" data-uas-col="l_arm_j" data-kind="joint" tabindex="0"><span>Arm J</span><small class="tabular">7D</small></th><th scope="col" class="uas-col-th" data-uas-col="l_xyz" data-kind="cart" tabindex="0"><span>XYZ</span><small class="tabular">3D</small></th><th scope="col" class="uas-col-th" data-uas-col="l_rot6d" data-kind="rot" tabindex="0"><span>Rot6D</span><small class="tabular">6D</small></th><th scope="col" class="uas-col-th" data-uas-col="l_grip" data-kind="grip" tabindex="0"><span>Grip</span><small class="tabular">1D</small></th><th scope="col" class="uas-col-th" data-uas-col="l_hand" data-kind="hand" tabindex="0"><span>Hand</span><small class="tabular">6D</small></th><th scope="col" class="uas-col-th" data-uas-col="r_arm_j" data-kind="joint" tabindex="0"><span>Arm J</span><small class="tabular">7D</small></th><th scope="col" class="uas-col-th" data-uas-col="r_xyz" data-kind="cart" tabindex="0"><span>XYZ</span><small class="tabular">3D</small></th><th scope="col" class="uas-col-th" data-uas-col="r_rot6d" data-kind="rot" tabindex="0"><span>Rot6D</span><small class="tabular">6D</small></th><th scope="col" class="uas-col-th" data-uas-col="r_grip" data-kind="grip" tabindex="0"><span>Grip</span><small class="tabular">1D</small></th><th scope="col" class="uas-col-th" data-uas-col="r_hand" data-kind="hand" tabindex="0"><span>Hand</span><small class="tabular">6D</small></th><th scope="col" class="uas-col-th" data-uas-col="body" data-kind="body" tabindex="0"><span>Torso</span><small class="tabular">7D</small></th><th scope="col" class="uas-col-th" data-uas-col="legs" data-kind="legs" tabindex="0"><span>Legs</span><small class="tabular">12D</small></th><th scope="col" class="uas-col-th" data-uas-col="base" data-kind="base" tabindex="0"><span>Base</span><small class="tabular">6D</small></th>
+                </tr>
+              </thead>
+              <tbody>
+              <tr data-uas-row="humanoid">
+                <th scope="row" class="uas-row-th"><strong>Humanoids</strong></th>
+                <td class="uas-cell is-on" data-uas-col="l_arm_j" data-kind="joint" title="Humanoids · Arm J (7D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="l_xyz" data-kind="cart" title="Humanoids · XYZ (3D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="l_rot6d" data-kind="rot" title="Humanoids · Rot6D (6D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="l_grip" data-kind="grip" title="Humanoids · Grip (1D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="l_hand" data-kind="hand" title="Humanoids · Hand (6D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="r_arm_j" data-kind="joint" title="Humanoids · Arm J (7D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="r_xyz" data-kind="cart" title="Humanoids · XYZ (3D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="r_rot6d" data-kind="rot" title="Humanoids · Rot6D (6D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="r_grip" data-kind="grip" title="Humanoids · Grip (1D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="r_hand" data-kind="hand" title="Humanoids · Hand (6D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="body" data-kind="body" title="Humanoids · Torso (7D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="legs" data-kind="legs" title="Humanoids · Legs (12D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="base" data-kind="base" title="Humanoids · Base (6D)"><span class="uas-bar" aria-label="Active"></span></td>
+              </tr>
+              <tr data-uas-row="semi_humanoid">
+                <th scope="row" class="uas-row-th"><strong>Semi-humanoids</strong></th>
+                <td class="uas-cell is-on" data-uas-col="l_arm_j" data-kind="joint" title="Semi-humanoids · Arm J (7D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="l_xyz" data-kind="cart" title="Semi-humanoids · XYZ (3D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="l_rot6d" data-kind="rot" title="Semi-humanoids · Rot6D (6D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="l_grip" data-kind="grip" title="Semi-humanoids · Grip (1D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="l_hand" data-kind="hand" title="Semi-humanoids · Hand (6D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="r_arm_j" data-kind="joint" title="Semi-humanoids · Arm J (7D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="r_xyz" data-kind="cart" title="Semi-humanoids · XYZ (3D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="r_rot6d" data-kind="rot" title="Semi-humanoids · Rot6D (6D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="r_grip" data-kind="grip" title="Semi-humanoids · Grip (1D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="r_hand" data-kind="hand" title="Semi-humanoids · Hand (6D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="body" data-kind="body" title="Semi-humanoids · Torso (7D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell" data-uas-col="legs" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell is-on" data-uas-col="base" data-kind="base" title="Semi-humanoids · Base (6D)"><span class="uas-bar" aria-label="Active"></span></td>
+              </tr>
+              <tr data-uas-row="bimanula_manipulator">
+                <th scope="row" class="uas-row-th"><strong>Bimanual arms</strong></th>
+                <td class="uas-cell is-on" data-uas-col="l_arm_j" data-kind="joint" title="Bimanual arms · Arm J (7D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="l_xyz" data-kind="cart" title="Bimanual arms · XYZ (3D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="l_rot6d" data-kind="rot" title="Bimanual arms · Rot6D (6D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="l_grip" data-kind="grip" title="Bimanual arms · Grip (1D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell" data-uas-col="l_hand" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell is-on" data-uas-col="r_arm_j" data-kind="joint" title="Bimanual arms · Arm J (7D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="r_xyz" data-kind="cart" title="Bimanual arms · XYZ (3D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="r_rot6d" data-kind="rot" title="Bimanual arms · Rot6D (6D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="r_grip" data-kind="grip" title="Bimanual arms · Grip (1D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell" data-uas-col="r_hand" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell is-on" data-uas-col="body" data-kind="body" title="Bimanual arms · Torso (7D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell" data-uas-col="legs" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="base" aria-label="Masked"><span class="uas-dot-off"></span></td>
+              </tr>
+              <tr data-uas-row="single_arm">
+                <th scope="row" class="uas-row-th"><strong>Single-arm</strong></th>
+                <td class="uas-cell is-on" data-uas-col="l_arm_j" data-kind="joint" title="Single-arm · Arm J (7D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="l_xyz" data-kind="cart" title="Single-arm · XYZ (3D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="l_rot6d" data-kind="rot" title="Single-arm · Rot6D (6D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="l_grip" data-kind="grip" title="Single-arm · Grip (1D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell" data-uas-col="l_hand" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="r_arm_j" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="r_xyz" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="r_rot6d" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="r_grip" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="r_hand" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="body" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="legs" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="base" aria-label="Masked"><span class="uas-dot-off"></span></td>
+              </tr>
+              <tr data-uas-row="umi_like">
+                <th scope="row" class="uas-row-th"><strong>UMI systems</strong></th>
+                <td class="uas-cell" data-uas-col="l_arm_j" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell is-on" data-uas-col="l_xyz" data-kind="cart" title="UMI systems · XYZ (3D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="l_rot6d" data-kind="rot" title="UMI systems · Rot6D (6D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="l_grip" data-kind="grip" title="UMI systems · Grip (1D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell" data-uas-col="l_hand" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="r_arm_j" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell is-on" data-uas-col="r_xyz" data-kind="cart" title="UMI systems · XYZ (3D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="r_rot6d" data-kind="rot" title="UMI systems · Rot6D (6D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="r_grip" data-kind="grip" title="UMI systems · Grip (1D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell" data-uas-col="r_hand" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="body" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="legs" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="base" aria-label="Masked"><span class="uas-dot-off"></span></td>
+              </tr>
+              <tr data-uas-row="ego">
+                <th scope="row" class="uas-row-th"><strong>Egocentric human</strong></th>
+                <td class="uas-cell is-on" data-uas-col="l_arm_j" data-kind="joint" title="Egocentric human · Arm J (7D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="l_xyz" data-kind="cart" title="Egocentric human · XYZ (3D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="l_rot6d" data-kind="rot" title="Egocentric human · Rot6D (6D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell" data-uas-col="l_grip" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell is-on" data-uas-col="l_hand" data-kind="hand" title="Egocentric human · Hand (6D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="r_arm_j" data-kind="joint" title="Egocentric human · Arm J (7D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="r_xyz" data-kind="cart" title="Egocentric human · XYZ (3D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="r_rot6d" data-kind="rot" title="Egocentric human · Rot6D (6D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell" data-uas-col="r_grip" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell is-on" data-uas-col="r_hand" data-kind="hand" title="Egocentric human · Hand (6D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="body" data-kind="body" title="Egocentric human · Torso (7D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="legs" data-kind="legs" title="Egocentric human · Legs (12D)"><span class="uas-bar" aria-label="Active"></span></td><td class="uas-cell is-on" data-uas-col="base" data-kind="base" title="Egocentric human · Base (6D)"><span class="uas-bar" aria-label="Active"></span></td>
+              </tr>
+              <tr data-uas-row="dog">
+                <th scope="row" class="uas-row-th"><strong>Delivery robots</strong></th>
+                <td class="uas-cell" data-uas-col="l_arm_j" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="l_xyz" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="l_rot6d" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="l_grip" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="l_hand" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="r_arm_j" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="r_xyz" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="r_rot6d" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="r_grip" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="r_hand" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="body" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="legs" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell is-on" data-uas-col="base" data-kind="base" title="Delivery robots · Base (6D)"><span class="uas-bar" aria-label="Active"></span></td>
+              </tr>
+              <tr data-uas-row="car">
+                <th scope="row" class="uas-row-th"><strong>Vehicles</strong></th>
+                <td class="uas-cell" data-uas-col="l_arm_j" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="l_xyz" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="l_rot6d" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="l_grip" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="l_hand" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="r_arm_j" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="r_xyz" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="r_rot6d" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="r_grip" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="r_hand" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="body" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell" data-uas-col="legs" aria-label="Masked"><span class="uas-dot-off"></span></td><td class="uas-cell is-on" data-uas-col="base" data-kind="base" title="Vehicles · Base (6D)"><span class="uas-bar" aria-label="Active"></span></td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="uas-norm-strip" aria-label="Representation and normalization details">
+            <div class="uas-norm-item">
+              <span class="uas-norm-tag">Kinematics</span>
+              <strong>Dual Joint + Cartesian</strong>
+              <p>Forward kinematics pairs joint angles with aligned <code>+Z</code> end-effector poses so arms, UMI, and human capture meet in one space.</p>
+            </div>
+            <div class="uas-norm-item">
+              <span class="uas-norm-tag">Normalization</span>
+              <strong>Per-Embodiment Scaling</strong>
+              <p>Active coordinates are robustly normalized per robot and representation so heterogeneous dynamics share one continuous flow-matching prior.</p>
+            </div>
+            <div class="uas-norm-item">
+              <span class="uas-norm-tag">Supervision</span>
+              <strong>Validity Action Masks</strong>
+              <p>Unmeasured slots are masked in both discrete FAST tokenization and continuous flow-matching loss, preventing cross-body interference.</p>
+            </div>
+          </div>
+        </figure>
+      </div>
+
+      <!-- 3.4 World Critic Model: Learning to Recover -->
+      <div class="data-sub" id="data-quality">
+        <div class="sub-header">
+          <span class="sub-kicker">3.4 · World Critic Model (WCM)</span>
+          <h3>Learning to Recover with a World Critic Model</h3>
+          <p>
+            Real-world demonstrations are rarely flawless — operators hesitate, miss grasps, and retry. Discarding imperfect episodes throws away the exact recovery behaviors robots need in deployment, while blindly imitating them teaches mistakes. Our <strong>World Critic Model (WCM)</strong> is a learned progress critic trained on multi-view video and proprioception to score every step of a trajectory in continuous time — filtering out regressions while preserving corrective retries so GreenVLA 2.0 learns to recover naturally when things go wrong.
+          </p>
+        </div>
+
+        <div id="wcm-data" class="wcm-showcase" aria-label="World Critic Model synchronized manipulation examples">
+          <div class="wcm-bar-head">
+            <div class="wcm-tabs" role="tablist" aria-label="Select World Critic example">
+              <button type="button" class="wcm-tab" role="tab" aria-selected="true" data-wcm-tab="ex1">Example 1</button>
+              <button type="button" class="wcm-tab" role="tab" aria-selected="false" data-wcm-tab="ex2">Example 2</button>
+            </div>
+          </div>
+
+          <div class="wcm-examples">
+<figure class="wcm-episode" data-wcm-case="ex1" aria-label="Example 1: green cap grasp and early drop detection">
+  <div class="wcm-grid">
+    <div class="wcm-player">
+      <div class="wcm-video-shell">
+        <div class="wcm-cameras" aria-hidden="true"><span>Left wrist</span><span>Head</span><span>Right wrist</span></div>
+        <video width="1344" height="448" playsinline muted loop preload="auto" src="media/wcm_example1.mp4" poster="media/posters/wcm_example1.jpg" aria-label="synchronized multi-camera robot views"></video>
+      </div>
+      <div class="wcm-controls" role="group" aria-label="Episode playback">
+        <button type="button" data-play>Play</button>
+        <input type="range" min="0" max="12.20" step="0.01" value="0" aria-label="Time in episode">
+        <span class="wcm-event-pill" data-wcm-stage data-tone="nominal" aria-live="polite">Normal</span>
+      </div>
+      <p class="wcm-error" role="status" hidden></p>
+    </div>
+    <div class="wcm-plots">
+      <div class="wcm-panel">
+        <div class="wcm-panel-head"><h5>Value Function</h5></div>
+        <svg class="wcm-chart" data-plot="value" viewBox="0 0 456 126" role="img" aria-label="Value function estimate over time">
+          <line class="wcm-gridline wcm-zero" x1="40" x2="448" y1="22.96" y2="22.96"/><text x="33" y="26.96" text-anchor="end">0</text><line class="wcm-gridline" x1="40" x2="448" y1="56.89" y2="56.89"/><text x="33" y="60.89" text-anchor="end">−0.5</text><line class="wcm-gridline" x1="40" x2="448" y1="90.82" y2="90.82"/><text x="33" y="94.82" text-anchor="end">−1</text><path class="wcm-gridline" d="M40 101H448"/><path class="wcm-gridline" d="M40.00 101v4"/><text x="40.00" y="121" text-anchor="middle">0s</text><path class="wcm-gridline" d="M106.89 101v4"/><text x="106.89" y="121" text-anchor="middle">2s</text><path class="wcm-gridline" d="M173.77 101v4"/><text x="173.77" y="121" text-anchor="middle">4s</text><path class="wcm-gridline" d="M240.66 101v4"/><text x="240.66" y="121" text-anchor="middle">6s</text><path class="wcm-gridline" d="M307.54 101v4"/><text x="307.54" y="121" text-anchor="middle">8s</text><path class="wcm-gridline" d="M374.43 101v4"/><text x="374.43" y="121" text-anchor="middle">10s</text><path class="wcm-gridline" d="M441.31 101v4"/><text x="441.31" y="121" text-anchor="middle">12s</text>
+          <rect class="wcm-window" x="40" y="6" width="55.74" height="95"/><path class="wcm-window-end" d="M95.74 6V101"/>
+          <path class="wcm-curve wcm-value" d="M40.0 70.25 L42.24 70.15 L44.47 70.07 L46.71 69.83 L48.94 69.32 L51.18 68.72 L53.41 68.26 L55.65 67.96 L57.88 67.57 L60.12 66.98 L62.36 66.49 L64.59 66.47 L66.83 67.07 L69.06 68.4 L71.3 70.29 L73.53 72.24 L75.77 73.3 L78.01 72.84 L80.24 71.07 L82.48 68.73 L84.71 66.56 L86.95 64.87 L89.18 63.49 L91.42 62.42 L93.65 61.8 L95.89 61.62 L98.13 61.68 L100.36 61.81 L102.6 61.89 L104.83 61.93 L107.07 61.92 L109.3 61.92 L111.54 61.92 L113.78 61.94 L116.01 62.08 L118.25 62.53 L120.48 63.52 L122.72 65.08 L124.95 66.89 L127.19 68.29 L129.42 68.86 L131.66 68.99 L133.9 69.1 L136.13 69.34 L138.37 69.26 L140.6 68.5 L142.84 67.11 L145.07 65.32 L147.31 63.63 L149.55 62.41 L151.78 61.79 L154.02 61.98 L156.25 63.49 L158.49 67.17 L160.72 73.39 L162.96 80.76 L165.19 86.74 L167.43 90.18 L169.67 91.53 L171.9 91.74 L174.14 91.49 L176.37 91.09 L178.61 90.49 L180.84 89.53 L183.08 88.15 L185.32 86.44 L187.55 84.58 L189.79 82.64 L192.02 80.66 L194.26 78.77 L196.49 77.3 L198.73 76.46 L200.96 76.2 L203.2 76.31 L205.44 76.49 L207.67 76.48 L209.91 76.04 L212.14 74.84 L214.38 72.93 L216.61 71.01 L218.85 69.91 L221.08 70.0 L223.32 70.92 L225.56 72.07 L227.79 72.81 L230.03 72.59 L232.26 71.41 L234.5 69.56 L236.73 67.48 L238.97 65.69 L241.21 64.42 L243.44 63.83 L245.68 63.74 L247.91 63.52 L250.15 62.59 L252.38 60.66 L254.62 57.75 L256.85 54.19 L259.09 50.45 L261.33 46.7 L263.56 42.89 L265.8 38.88 L268.03 34.62 L270.27 30.97 L272.5 29.09 L274.74 30.12 L276.98 35.12 L279.21 44.16 L281.45 55.42 L283.68 65.12 L285.92 69.88 L288.15 68.51 L290.39 62.34 L292.62 54.75 L294.86 48.8 L297.1 45.57 L299.33 44.36 L301.57 44.0 L303.8 43.79 L306.04 43.48 L308.27 42.73 L310.51 41.31 L312.75 39.25 L314.98 36.77 L317.22 33.94 L319.45 31.13 L321.69 29.07 L323.92 28.39 L326.16 29.19 L328.39 30.8 L330.63 32.44 L332.87 33.96 L335.1 35.85 L337.34 38.31 L339.57 41.11 L341.81 44.45 L344.04 49.17 L346.28 56.57 L348.52 66.41 L350.75 76.03 L352.99 83.66 L355.22 88.61 L357.46 91.03 L359.69 91.87 L361.93 92.04 L364.16 92.0 L366.4 91.84 L368.64 91.35 L370.87 89.96 L373.11 87.08 L375.34 82.62 L377.58 77.5 L379.81 73.17 L382.05 69.79 L384.28 67.66 L386.52 66.66 L388.76 66.2 L390.99 65.55 L393.23 64.8 L395.46 64.7 L397.7 65.47 L399.93 66.77 L402.17 67.76 L404.41 68.03 L406.64 67.82 L408.88 67.65 L411.11 67.85 L413.35 68.42 L415.58 69.04 L417.82 69.39 L420.05 69.41 L422.29 69.22 L424.53 69.04 L426.76 69.19 L429.0 70.08 L431.23 72.13 L433.47 75.4 L435.7 79.45 L437.94 83.23 L440.18 85.66 L442.41 86.39 L444.65 85.84 L446.88 84.78 L448.0 84.21"/>
+          <line class="wcm-cursor" x1="40" x2="40" y1="6" y2="101"/>
+          <circle class="wcm-dot" r="3.4" cx="40" cy="70.25"/>
+        </svg>
+      </div>
+      <div class="wcm-panel">
+        <div class="wcm-panel-head">
+          <h5>Action Quality</h5>
+          <div class="wcm-key" aria-label="Action quality legend"><span><i style="--key:var(--w-positive-area)"></i>Progress</span><span><i style="--key:var(--w-negative-area)"></i>Regression</span></div>
+        </div>
+        <svg class="wcm-chart" data-plot="advantage" viewBox="0 0 456 126" role="img" aria-label="Action quality with positive progress and negative regression regions">
+          <path class="wcm-area wcm-neutral" d="M40.0 46.82 L41.12 46.88 L42.24 46.95 L43.35 47.02 L44.47 47.1 L45.59 47.21 L46.71 47.36 L47.82 47.55 L48.94 47.77 L50.06 48.0 L51.18 48.23 L52.3 48.43 L53.41 48.6 L54.53 48.72 L55.65 48.82 L56.77 48.96 L57.88 49.14 L59.0 49.4 L60.12 49.7 L61.24 50.05 L62.36 50.43 L63.47 50.82 L64.59 51.22 L65.71 51.61 L66.83 51.96 L67.95 52.21 L69.06 52.33 L70.18 52.25 L71.3 51.95 L72.42 51.45 L73.53 50.88 L74.65 50.4 L75.77 50.16 L76.89 50.22 L78.01 50.6 L79.12 51.29 L80.24 52.16 L81.36 53.07 L82.48 53.9 L82.48 53.50 H40.0 Z"/><path class="wcm-area wcm-negative" d="M82.48 53.9 L83.59 54.56 L84.71 55.0 L85.83 55.22 L86.95 55.24 L88.07 55.12 L89.18 54.92 L90.3 54.69 L91.42 54.44 L92.54 54.2 L93.65 53.97 L94.77 53.77 L95.89 53.63 L97.01 53.59 L98.13 53.73 L99.24 54.1 L100.36 54.8 L101.48 55.93 L102.6 57.58 L103.72 59.76 L104.83 62.38 L105.95 65.25 L107.07 68.09 L108.19 70.64 L109.3 72.72 L110.42 74.3 L111.54 75.39 L112.66 76.06 L113.78 76.42 L114.89 76.53 L116.01 76.46 L117.13 76.26 L118.25 75.92 L119.36 75.46 L120.48 74.85 L121.6 74.09 L122.72 73.18 L123.84 72.14 L124.95 71.03 L126.07 69.92 L127.19 68.88 L128.31 67.95 L129.42 67.12 L130.54 66.34 L131.66 65.58 L132.78 64.8 L133.9 63.99 L135.01 63.13 L136.13 62.27 L137.25 61.48 L138.37 60.87 L139.48 60.47 L140.6 60.32 L141.72 60.41 L142.84 60.74 L143.96 61.27 L145.07 61.92 L146.19 62.63 L147.31 63.32 L148.43 63.93 L149.55 64.41 L150.66 64.74 L151.78 64.88 L152.9 64.78 L154.02 64.39 L155.13 63.59 L156.25 62.29 L157.37 60.42 L158.49 57.97 L159.61 54.99 L160.72 51.66 L160.72 53.50 H82.48 Z"/><path class="wcm-area wcm-neutral" d="M160.72 51.66 L161.84 48.26 L162.96 45.1 L162.96 53.50 H160.72 Z"/><path class="wcm-area wcm-positive" d="M162.96 45.1 L164.08 42.48 L165.19 40.53 L166.31 39.26 L167.43 38.59 L168.55 38.36 L169.67 38.43 L170.78 38.63 L171.9 38.84 L173.02 38.93 L174.14 38.86 L175.25 38.63 L176.37 38.27 L177.49 37.8 L178.61 37.29 L179.73 36.81 L180.84 36.42 L181.96 36.18 L183.08 36.11 L184.2 36.2 L185.32 36.45 L186.43 36.87 L187.55 37.44 L188.67 38.12 L189.79 38.85 L190.9 39.58 L192.02 40.23 L193.14 40.71 L194.26 40.97 L195.38 40.95 L196.49 40.61 L197.61 39.96 L198.73 39.02 L199.85 37.82 L200.96 36.45 L202.08 34.98 L203.2 33.47 L204.32 31.95 L205.44 30.43 L206.55 28.94 L207.67 27.5 L208.79 26.1 L209.91 24.73 L211.02 23.45 L212.14 22.35 L213.26 21.52 L214.38 21.0 L215.5 20.83 L216.61 21.03 L217.73 21.63 L218.85 22.68 L219.97 24.27 L221.08 26.49 L222.2 29.34 L223.32 32.78 L224.44 36.62 L225.56 40.6 L226.67 44.36 L227.79 47.55 L227.79 53.50 H162.96 Z"/><path class="wcm-area wcm-neutral" d="M227.79 47.55 L228.91 49.94 L230.03 51.4 L231.15 51.83 L232.26 51.26 L233.38 49.85 L234.5 47.91 L235.62 45.75 L236.73 43.64 L236.73 53.50 H227.79 Z"/><path class="wcm-area wcm-positive" d="M236.73 43.64 L237.85 41.82 L238.97 40.42 L240.09 39.47 L241.21 38.91 L242.32 38.59 L243.44 38.42 L244.56 38.3 L245.68 38.21 L246.79 38.17 L247.91 38.22 L249.03 38.4 L250.15 38.7 L251.27 39.12 L252.38 39.62 L253.5 40.17 L254.62 40.76 L255.74 41.36 L256.85 41.94 L257.97 42.46 L259.09 42.9 L260.21 43.28 L261.33 43.62 L262.44 43.97 L263.56 44.39 L264.68 45.0 L265.8 45.9 L265.8 53.50 H236.73 Z"/><path class="wcm-area wcm-neutral" d="M265.8 45.9 L266.92 47.14 L268.03 48.67 L269.15 50.39 L270.27 52.12 L271.39 53.67 L272.5 54.82 L273.62 55.42 L274.74 55.3 L275.86 54.36 L276.98 52.6 L278.09 50.11 L279.21 47.06 L280.33 43.67 L280.33 53.50 H265.8 Z"/><path class="wcm-area wcm-positive" d="M280.33 43.67 L281.45 40.25 L282.56 37.19 L283.68 34.9 L284.8 33.7 L285.92 33.8 L287.04 35.38 L288.15 38.52 L289.27 43.16 L290.39 49.03 L290.39 53.50 H280.33 Z"/><path class="wcm-area wcm-neutral" d="M290.39 49.03 L291.51 55.69 L291.51 53.50 H290.39 Z"/><path class="wcm-area wcm-negative" d="M291.51 55.69 L292.62 62.53 L293.74 68.97 L294.86 74.59 L295.98 79.27 L297.1 83.0 L298.21 85.79 L299.33 87.77 L300.45 89.08 L301.57 89.92 L302.68 90.43 L303.8 90.74 L304.92 90.94 L306.04 91.11 L307.16 91.33 L308.27 91.65 L309.39 92.09 L310.51 92.63 L311.63 93.24 L312.75 93.85 L313.86 94.35 L314.98 94.69 L316.1 94.8 L317.22 94.65 L318.33 94.17 L319.45 93.37 L320.57 92.28 L321.69 91.0 L322.81 89.64 L323.92 88.18 L325.04 86.59 L326.16 84.93 L327.28 83.38 L328.39 82.04 L329.51 80.93 L330.63 80.01 L331.75 79.22 L332.87 78.47 L333.98 77.59 L335.1 76.51 L336.22 75.27 L337.34 74.02 L338.45 72.84 L339.57 71.77 L340.69 70.77 L341.81 69.77 L342.93 68.64 L344.04 67.13 L345.16 65.01 L346.28 62.17 L347.4 58.66 L348.52 54.75 L349.63 50.83 L349.63 53.50 H291.51 Z"/><path class="wcm-area wcm-neutral" d="M349.63 50.83 L350.75 47.15 L351.87 43.87 L351.87 53.50 H349.63 Z"/><path class="wcm-area wcm-positive" d="M351.87 43.87 L352.99 41.1 L354.1 38.94 L355.22 37.43 L356.34 36.48 L357.46 36.0 L358.58 35.81 L359.69 35.81 L360.81 35.88 L361.93 35.95 L363.05 36.0 L364.16 36.02 L365.28 36.0 L366.4 35.99 L367.52 36.03 L368.64 36.22 L369.75 36.65 L370.87 37.42 L371.99 38.63 L373.11 40.35 L374.22 42.6 L375.34 45.38 L376.46 48.53 L376.46 53.50 H351.87 Z"/><path class="wcm-area wcm-neutral" d="M376.46 48.53 L377.58 51.88 L378.7 55.19 L378.7 53.50 H376.46 Z"/><path class="wcm-area wcm-negative" d="M378.7 55.19 L379.81 58.37 L380.93 61.32 L382.05 63.92 L383.17 65.98 L384.28 67.45 L385.4 68.35 L386.52 68.78 L387.64 68.84 L388.76 68.71 L389.87 68.53 L390.99 68.39 L392.11 68.27 L393.23 68.7 L394.35 68.97 L395.46 69.08 L396.58 68.89 L397.7 68.55 L398.82 68.08 L399.93 67.6 L401.05 67.22 L402.17 66.96 L403.29 66.91 L404.41 66.98 L405.52 67.19 L406.64 67.44 L407.76 67.71 L408.88 67.92 L409.99 68.07 L411.11 68.11 L412.23 68.09 L413.35 68.01 L414.47 67.9 L415.58 67.81 L416.7 68.32 L417.82 68.96 L418.94 69.74 L420.05 70.57 L421.17 71.48 L422.29 72.42 L423.41 73.17 L424.53 73.88 L425.64 74.22 L426.76 74.45 L427.88 74.55 L429.0 74.47 L430.12 74.32 L431.23 73.92 L432.35 72.98 L433.47 71.82 L434.59 70.74 L435.7 69.59 L436.82 68.37 L437.94 67.33 L439.06 66.35 L440.18 65.47 L441.29 64.89 L442.41 64.63 L443.53 64.59 L444.65 64.72 L445.76 64.94 L446.88 65.2 L448.0 65.82 L448.0 53.50 H378.7 Z"/><line class="wcm-gridline" x1="40" x2="448" y1="14.09" y2="14.09"/><text x="33" y="18.09" text-anchor="end">+0.75</text><line class="wcm-gridline wcm-zero" x1="40" x2="448" y1="53.50" y2="53.50"/><text x="33" y="57.50" text-anchor="end">0</text><line class="wcm-gridline" x1="40" x2="448" y1="92.91" y2="92.91"/><text x="33" y="96.91" text-anchor="end">−0.75</text><path class="wcm-gridline" d="M40 101H448"/><path class="wcm-gridline" d="M40.00 101v4"/><text x="40.00" y="121" text-anchor="middle">0s</text><path class="wcm-gridline" d="M106.89 101v4"/><text x="106.89" y="121" text-anchor="middle">2s</text><path class="wcm-gridline" d="M173.77 101v4"/><text x="173.77" y="121" text-anchor="middle">4s</text><path class="wcm-gridline" d="M240.66 101v4"/><text x="240.66" y="121" text-anchor="middle">6s</text><path class="wcm-gridline" d="M307.54 101v4"/><text x="307.54" y="121" text-anchor="middle">8s</text><path class="wcm-gridline" d="M374.43 101v4"/><text x="374.43" y="121" text-anchor="middle">10s</text><path class="wcm-gridline" d="M441.31 101v4"/><text x="441.31" y="121" text-anchor="middle">12s</text>
+          <path class="wcm-curve wcm-advantage" d="M40.0 46.82 L42.24 46.95 L44.47 47.1 L46.71 47.36 L48.94 47.77 L51.18 48.23 L53.41 48.6 L55.65 48.82 L57.88 49.14 L60.12 49.7 L62.36 50.43 L64.59 51.22 L66.83 51.96 L69.06 52.33 L71.3 51.95 L73.53 50.88 L75.77 50.16 L78.01 50.6 L80.24 52.16 L82.48 53.9 L84.71 55.0 L86.95 55.24 L89.18 54.92 L91.42 54.44 L93.65 53.97 L95.89 53.63 L98.13 53.73 L100.36 54.8 L102.6 57.58 L104.83 62.38 L107.07 68.09 L109.3 72.72 L111.54 75.39 L113.78 76.42 L116.01 76.46 L118.25 75.92 L120.48 74.85 L122.72 73.18 L124.95 71.03 L127.19 68.88 L129.42 67.12 L131.66 65.58 L133.9 63.99 L136.13 62.27 L138.37 60.87 L140.6 60.32 L142.84 60.74 L145.07 61.92 L147.31 63.32 L149.55 64.41 L151.78 64.88 L154.02 64.39 L156.25 62.29 L158.49 57.97 L160.72 51.66 L162.96 45.1 L165.19 40.53 L167.43 38.59 L169.67 38.43 L171.9 38.84 L174.14 38.86 L176.37 38.27 L178.61 37.29 L180.84 36.42 L183.08 36.11 L185.32 36.45 L187.55 37.44 L189.79 38.85 L192.02 40.23 L194.26 40.97 L196.49 40.61 L198.73 39.02 L200.96 36.45 L203.2 33.47 L205.44 30.43 L207.67 27.5 L209.91 24.73 L212.14 22.35 L214.38 21.0 L216.61 21.03 L218.85 22.68 L221.08 26.49 L223.32 32.78 L225.56 40.6 L227.79 47.55 L230.03 51.4 L232.26 51.26 L234.5 47.91 L236.73 43.64 L238.97 40.42 L241.21 38.91 L243.44 38.42 L245.68 38.21 L247.91 38.22 L250.15 38.7 L252.38 39.62 L254.62 40.76 L256.85 41.94 L259.09 42.9 L261.33 43.62 L263.56 44.39 L265.8 45.9 L268.03 48.67 L270.27 52.12 L272.5 54.82 L274.74 55.3 L276.98 52.6 L279.21 47.06 L281.45 40.25 L283.68 34.9 L285.92 33.8 L288.15 38.52 L290.39 49.03 L292.62 62.53 L294.86 74.59 L297.1 83.0 L299.33 87.77 L301.57 89.92 L303.8 90.74 L306.04 91.11 L308.27 91.65 L310.51 92.63 L312.75 93.85 L314.98 94.69 L317.22 94.65 L319.45 93.37 L321.69 91.0 L323.92 88.18 L326.16 84.93 L328.39 82.04 L330.63 80.01 L332.87 78.47 L335.1 76.51 L337.34 74.02 L339.57 71.77 L341.81 69.77 L344.04 67.13 L346.28 62.17 L348.52 54.75 L350.75 47.15 L352.99 41.1 L355.22 37.43 L357.46 36.0 L359.69 35.81 L361.93 35.95 L364.16 36.02 L366.4 35.99 L368.64 36.22 L370.87 37.42 L373.11 40.35 L375.34 45.38 L377.58 51.88 L379.81 58.37 L382.05 63.92 L384.28 67.45 L386.52 68.78 L388.76 68.71 L390.99 68.39"/><path class="wcm-curve wcm-advantage wcm-forecast" d="M390.99 68.39 L393.23 68.7 L395.46 69.08 L397.7 68.55 L399.93 67.6 L402.17 66.96 L404.41 66.98 L406.64 67.44 L408.88 67.92 L411.11 68.11 L413.35 68.01 L415.58 67.81 L417.82 68.96 L420.05 70.57 L422.29 72.42 L424.53 73.88 L426.76 74.45 L429.0 74.47 L431.23 73.92 L433.47 71.82 L435.7 69.59 L437.94 67.33 L440.18 65.47 L442.41 64.63 L444.65 64.72 L446.88 65.2 L448.0 65.82"/>
+          <line class="wcm-cursor" x1="40" x2="40" y1="6" y2="101"/>
+          <circle class="wcm-dot" r="3.4" cx="40" cy="46.82"/>
+        </svg>
+      </div>
+    </div>
+    <script type="application/json" data-wcm-coordinates>{"duration":12.2,"value":[[40.0,70.25],[42.24,70.15],[44.47,70.07],[46.71,69.83],[48.94,69.32],[51.18,68.72],[53.41,68.26],[55.65,67.96],[57.88,67.57],[60.12,66.98],[62.36,66.49],[64.59,66.47],[66.83,67.07],[69.06,68.4],[71.3,70.29],[73.53,72.24],[75.77,73.3],[78.01,72.84],[80.24,71.07],[82.48,68.73],[84.71,66.56],[86.95,64.87],[89.18,63.49],[91.42,62.42],[93.65,61.8],[95.89,61.62],[98.13,61.68],[100.36,61.81],[102.6,61.89],[104.83,61.93],[107.07,61.92],[109.3,61.92],[111.54,61.92],[113.78,61.94],[116.01,62.08],[118.25,62.53],[120.48,63.52],[122.72,65.08],[124.95,66.89],[127.19,68.29],[129.42,68.86],[131.66,68.99],[133.9,69.1],[136.13,69.34],[138.37,69.26],[140.6,68.5],[142.84,67.11],[145.07,65.32],[147.31,63.63],[149.55,62.41],[151.78,61.79],[154.02,61.98],[156.25,63.49],[158.49,67.17],[160.72,73.39],[162.96,80.76],[165.19,86.74],[167.43,90.18],[169.67,91.53],[171.9,91.74],[174.14,91.49],[176.37,91.09],[178.61,90.49],[180.84,89.53],[183.08,88.15],[185.32,86.44],[187.55,84.58],[189.79,82.64],[192.02,80.66],[194.26,78.77],[196.49,77.3],[198.73,76.46],[200.96,76.2],[203.2,76.31],[205.44,76.49],[207.67,76.48],[209.91,76.04],[212.14,74.84],[214.38,72.93],[216.61,71.01],[218.85,69.91],[221.08,70.0],[223.32,70.92],[225.56,72.07],[227.79,72.81],[230.03,72.59],[232.26,71.41],[234.5,69.56],[236.73,67.48],[238.97,65.69],[241.21,64.42],[243.44,63.83],[245.68,63.74],[247.91,63.52],[250.15,62.59],[252.38,60.66],[254.62,57.75],[256.85,54.19],[259.09,50.45],[261.33,46.7],[263.56,42.89],[265.8,38.88],[268.03,34.62],[270.27,30.97],[272.5,29.09],[274.74,30.12],[276.98,35.12],[279.21,44.16],[281.45,55.42],[283.68,65.12],[285.92,69.88],[288.15,68.51],[290.39,62.34],[292.62,54.75],[294.86,48.8],[297.1,45.57],[299.33,44.36],[301.57,44.0],[303.8,43.79],[306.04,43.48],[308.27,42.73],[310.51,41.31],[312.75,39.25],[314.98,36.77],[317.22,33.94],[319.45,31.13],[321.69,29.07],[323.92,28.39],[326.16,29.19],[328.39,30.8],[330.63,32.44],[332.87,33.96],[335.1,35.85],[337.34,38.31],[339.57,41.11],[341.81,44.45],[344.04,49.17],[346.28,56.57],[348.52,66.41],[350.75,76.03],[352.99,83.66],[355.22,88.61],[357.46,91.03],[359.69,91.87],[361.93,92.04],[364.16,92.0],[366.4,91.84],[368.64,91.35],[370.87,89.96],[373.11,87.08],[375.34,82.62],[377.58,77.5],[379.81,73.17],[382.05,69.79],[384.28,67.66],[386.52,66.66],[388.76,66.2],[390.99,65.55],[393.23,64.8],[395.46,64.7],[397.7,65.47],[399.93,66.77],[402.17,67.76],[404.41,68.03],[406.64,67.82],[408.88,67.65],[411.11,67.85],[413.35,68.42],[415.58,69.04],[417.82,69.39],[420.05,69.41],[422.29,69.22],[424.53,69.04],[426.76,69.19],[429.0,70.08],[431.23,72.13],[433.47,75.4],[435.7,79.45],[437.94,83.23],[440.18,85.66],[442.41,86.39],[444.65,85.84],[446.88,84.78],[448.0,84.21]],"advantage":[[40.0,46.82],[42.24,46.95],[44.47,47.1],[46.71,47.36],[48.94,47.77],[51.18,48.23],[53.41,48.6],[55.65,48.82],[57.88,49.14],[60.12,49.7],[62.36,50.43],[64.59,51.22],[66.83,51.96],[69.06,52.33],[71.3,51.95],[73.53,50.88],[75.77,50.16],[78.01,50.6],[80.24,52.16],[82.48,53.9],[84.71,55.0],[86.95,55.24],[89.18,54.92],[91.42,54.44],[93.65,53.97],[95.89,53.63],[98.13,53.73],[100.36,54.8],[102.6,57.58],[104.83,62.38],[107.07,68.09],[109.3,72.72],[111.54,75.39],[113.78,76.42],[116.01,76.46],[118.25,75.92],[120.48,74.85],[122.72,73.18],[124.95,71.03],[127.19,68.88],[129.42,67.12],[131.66,65.58],[133.9,63.99],[136.13,62.27],[138.37,60.87],[140.6,60.32],[142.84,60.74],[145.07,61.92],[147.31,63.32],[149.55,64.41],[151.78,64.88],[154.02,64.39],[156.25,62.29],[158.49,57.97],[160.72,51.66],[162.96,45.1],[165.19,40.53],[167.43,38.59],[169.67,38.43],[171.9,38.84],[174.14,38.86],[176.37,38.27],[178.61,37.29],[180.84,36.42],[183.08,36.11],[185.32,36.45],[187.55,37.44],[189.79,38.85],[192.02,40.23],[194.26,40.97],[196.49,40.61],[198.73,39.02],[200.96,36.45],[203.2,33.47],[205.44,30.43],[207.67,27.5],[209.91,24.73],[212.14,22.35],[214.38,21.0],[216.61,21.03],[218.85,22.68],[221.08,26.49],[223.32,32.78],[225.56,40.6],[227.79,47.55],[230.03,51.4],[232.26,51.26],[234.5,47.91],[236.73,43.64],[238.97,40.42],[241.21,38.91],[243.44,38.42],[245.68,38.21],[247.91,38.22],[250.15,38.7],[252.38,39.62],[254.62,40.76],[256.85,41.94],[259.09,42.9],[261.33,43.62],[263.56,44.39],[265.8,45.9],[268.03,48.67],[270.27,52.12],[272.5,54.82],[274.74,55.3],[276.98,52.6],[279.21,47.06],[281.45,40.25],[283.68,34.9],[285.92,33.8],[288.15,38.52],[290.39,49.03],[292.62,62.53],[294.86,74.59],[297.1,83.0],[299.33,87.77],[301.57,89.92],[303.8,90.74],[306.04,91.11],[308.27,91.65],[310.51,92.63],[312.75,93.85],[314.98,94.69],[317.22,94.65],[319.45,93.37],[321.69,91.0],[323.92,88.18],[326.16,84.93],[328.39,82.04],[330.63,80.01],[332.87,78.47],[335.1,76.51],[337.34,74.02],[339.57,71.77],[341.81,69.77],[344.04,67.13],[346.28,62.17],[348.52,54.75],[350.75,47.15],[352.99,41.1],[355.22,37.43],[357.46,36.0],[359.69,35.81],[361.93,35.95],[364.16,36.02],[366.4,35.99],[368.64,36.22],[370.87,37.42],[373.11,40.35],[375.34,45.38],[377.58,51.88],[379.81,58.37],[382.05,63.92],[384.28,67.45],[386.52,68.78],[388.76,68.71],[390.99,68.39]],"forecast":[[390.99,68.39],[393.23,68.7],[395.46,69.08],[397.7,68.55],[399.93,67.6],[402.17,66.96],[404.41,66.98],[406.64,67.44],[408.88,67.92],[411.11,68.11],[413.35,68.01],[415.58,67.81],[417.82,68.96],[420.05,70.57],[422.29,72.42],[424.53,73.88],[426.76,74.45],[429.0,74.47],[431.23,73.92],[433.47,71.82],[435.7,69.59],[437.94,67.33],[440.18,65.47],[442.41,64.63],[444.65,64.72],[446.88,65.2],[448.0,65.82]],"stages":[{"from":0.0,"to":1.8,"label":"Normal","tone":"nominal"},{"from":1.8,"to":3.8,"label":"Missed grasp","tone":"error"},{"from":3.8,"to":7.4,"label":"Normal","tone":"nominal"},{"from":7.4,"to":9.6,"label":"Cap slipping","tone":"error"},{"from":9.6,"to":12.3,"label":"Cap dropped","tone":"error"}]}</script>
+  </div>
+  <figcaption>After an initial miss, the right hand re-grasps and lifts the green cap — the critic flags the drop before the cap slips back into the bag.</figcaption>
+</figure>
+<figure class="wcm-episode" data-wcm-case="ex2" hidden aria-label="Example 2: pink bottle placement and tip-over detection">
+  <div class="wcm-grid">
+    <div class="wcm-player">
+      <div class="wcm-video-shell">
+        <div class="wcm-cameras" aria-hidden="true"><span>Left wrist</span><span>Head</span><span>Right wrist</span></div>
+        <video width="1344" height="448" playsinline muted loop preload="metadata" src="media/wcm_example2.mp4" poster="media/posters/wcm_example2.jpg" aria-label="synchronized multi-camera robot views"></video>
+      </div>
+      <div class="wcm-controls" role="group" aria-label="Episode playback">
+        <button type="button" data-play>Play</button>
+        <input type="range" min="0" max="7.03" step="0.01" value="0" aria-label="Time in episode">
+        <span class="wcm-event-pill" data-wcm-stage data-tone="nominal" aria-live="polite">Normal</span>
+      </div>
+      <p class="wcm-error" role="status" hidden></p>
+    </div>
+    <div class="wcm-plots">
+      <div class="wcm-panel">
+        <div class="wcm-panel-head"><h5>Value Function</h5></div>
+        <svg class="wcm-chart" data-plot="value" viewBox="0 0 456 126" role="img" aria-label="Value function estimate over time">
+          <line class="wcm-gridline wcm-zero" x1="40" x2="448" y1="22.96" y2="22.96"/><text x="33" y="26.96" text-anchor="end">0</text><line class="wcm-gridline" x1="40" x2="448" y1="56.89" y2="56.89"/><text x="33" y="60.89" text-anchor="end">−0.5</text><line class="wcm-gridline" x1="40" x2="448" y1="90.82" y2="90.82"/><text x="33" y="94.82" text-anchor="end">−1</text><path class="wcm-gridline" d="M40 101H448"/><path class="wcm-gridline" d="M40.00 101v4"/><text x="40.00" y="121" text-anchor="middle">0s</text><path class="wcm-gridline" d="M156.02 101v4"/><text x="156.02" y="121" text-anchor="middle">2s</text><path class="wcm-gridline" d="M272.04 101v4"/><text x="272.04" y="121" text-anchor="middle">4s</text><path class="wcm-gridline" d="M388.06 101v4"/><text x="388.06" y="121" text-anchor="middle">6s</text>
+          <rect class="wcm-window" x="40" y="6" width="96.68" height="95"/><path class="wcm-window-end" d="M136.68 6V101"/>
+          <path class="wcm-curve wcm-value" d="M40.0 75.78 L43.89 75.61 L47.77 76.1 L51.66 76.99 L55.54 77.35 L59.43 76.3 L63.31 73.97 L67.2 71.16 L71.09 68.56 L74.97 66.51 L78.86 64.98 L82.74 63.75 L86.63 62.66 L90.51 61.82 L94.4 61.34 L98.29 61.24 L102.17 61.4 L106.06 61.73 L109.94 62.24 L113.83 63.01 L117.71 64.06 L121.6 65.04 L125.49 65.23 L129.37 64.36 L133.26 63.06 L137.14 61.96 L141.03 61.2 L144.91 60.73 L148.8 60.47 L152.69 60.47 L156.57 60.7 L160.46 61.03 L164.34 61.17 L168.23 60.92 L172.11 60.31 L176.0 59.46 L179.89 58.5 L183.77 57.7 L187.66 57.18 L191.54 56.82 L195.43 56.47 L199.31 56.05 L203.2 55.61 L207.09 55.1 L210.97 54.48 L214.86 53.6 L218.74 51.95 L222.63 48.82 L226.51 44.03 L230.4 38.18 L234.29 32.43 L238.17 27.83 L242.06 24.99 L245.94 23.92 L249.83 24.2 L253.71 25.09 L257.6 25.73 L261.49 25.53 L265.37 24.34 L269.26 22.58 L273.14 20.91 L277.03 19.91 L280.91 19.92 L284.8 20.8 L288.69 22.25 L292.57 24.1 L296.46 26.08 L300.34 27.96 L304.23 30.19 L308.11 33.48 L312.0 37.6 L315.89 41.69 L319.77 44.77 L323.66 46.44 L327.54 46.86 L331.43 46.39 L335.31 45.42 L339.2 44.3 L343.09 43.22 L346.97 42.12 L350.86 40.59 L354.74 37.86 L358.63 33.44 L362.51 28.24 L366.4 23.63 L370.29 20.39 L374.17 18.45 L378.06 17.25 L381.94 16.38 L385.83 15.74 L389.71 15.68 L393.6 16.73 L397.49 19.4 L401.37 23.61 L405.26 28.65 L409.14 32.95 L413.03 35.03 L416.91 34.53 L420.8 32.18 L424.69 30.06 L428.57 30.22 L432.46 32.97 L436.34 37.28 L440.23 42.17 L444.11 46.92 L448.0 51.21"/>
+          <line class="wcm-cursor" x1="40" x2="40" y1="6" y2="101"/>
+          <circle class="wcm-dot" r="3.4" cx="40" cy="75.78"/>
+        </svg>
+      </div>
+      <div class="wcm-panel">
+        <div class="wcm-panel-head">
+          <h5>Action Quality</h5>
+          <div class="wcm-key" aria-label="Action quality legend"><span><i style="--key:var(--w-positive-area)"></i>Progress</span><span><i style="--key:var(--w-negative-area)"></i>Regression</span></div>
+        </div>
+        <svg class="wcm-chart" data-plot="advantage" viewBox="0 0 456 126" role="img" aria-label="Action quality with positive progress and negative regression regions">
+          <path class="wcm-area wcm-positive" d="M40.0 38.82 L41.94 38.55 L43.89 38.2 L45.83 37.75 L47.77 37.19 L49.71 36.55 L51.66 35.97 L53.6 35.6 L55.54 35.58 L57.49 36.03 L59.43 36.94 L61.37 38.23 L63.31 39.76 L63.31 53.50 H40.0 Z"/><path class="wcm-area wcm-neutral" d="M63.31 39.76 L65.26 41.36 L67.2 42.89 L69.14 44.26 L71.09 45.4 L73.03 46.28 L74.97 46.92 L76.91 47.36 L78.86 47.64 L80.8 47.8 L82.74 47.93 L84.69 48.06 L86.63 48.23 L88.57 48.42 L90.51 48.58 L92.46 48.68 L94.4 48.7 L96.34 48.62 L98.29 48.43 L100.23 48.16 L102.17 47.82 L104.11 47.44 L106.06 47.0 L108.0 46.51 L109.94 45.92 L111.89 45.23 L113.83 44.44 L115.77 43.5 L117.71 42.4 L119.66 41.1 L121.6 39.59 L121.6 53.50 H63.31 Z"/><path class="wcm-area wcm-positive" d="M121.6 39.59 L123.54 37.93 L125.49 36.1 L127.43 34.1 L129.37 31.93 L131.31 29.57 L133.26 27.1 L135.2 24.59 L137.14 22.16 L139.09 19.96 L141.03 18.08 L142.97 16.6 L144.91 15.57 L146.86 14.95 L148.8 14.7 L150.74 14.76 L152.69 15.01 L154.63 15.36 L156.57 15.7 L158.51 15.95 L160.46 16.04 L162.4 15.95 L164.34 15.67 L166.29 15.23 L168.23 14.67 L170.17 14.06 L172.11 13.46 L174.06 12.94 L176.0 12.58 L177.94 12.44 L179.89 12.54 L181.83 12.87 L183.77 13.4 L185.71 14.08 L187.66 14.88 L189.6 15.8 L191.54 16.81 L193.49 17.94 L195.43 19.15 L197.37 20.42 L199.31 21.69 L201.26 22.93 L203.2 24.16 L205.14 25.49 L207.09 27.07 L209.03 28.98 L210.97 31.22 L212.91 33.74 L214.86 36.52 L216.8 39.49 L218.74 42.61 L218.74 53.50 H121.6 Z"/><path class="wcm-area wcm-neutral" d="M218.74 42.61 L220.69 45.85 L222.63 49.19 L224.57 52.61 L226.51 56.06 L226.51 53.50 H218.74 Z"/><path class="wcm-area wcm-negative" d="M226.51 56.06 L228.46 59.46 L228.46 53.50 H226.51 Z"/><path class="wcm-area wcm-neutral" d="M228.46 59.46 L230.4 62.7 L232.34 65.69 L232.34 53.50 H228.46 Z"/><path class="wcm-area wcm-negative" d="M232.34 65.69 L234.29 68.31 L236.23 70.5 L238.17 72.18 L240.11 73.33 L242.06 73.99 L244.0 74.19 L245.94 73.98 L247.89 73.41 L249.83 72.52 L251.77 71.36 L253.71 69.96 L255.66 68.3 L257.6 66.38 L259.54 64.2 L259.54 53.50 H232.34 Z"/><path class="wcm-area wcm-neutral" d="M259.54 64.2 L261.49 61.9 L263.43 59.65 L265.37 57.63 L267.31 55.94 L269.26 54.61 L271.2 53.63 L273.14 52.95 L275.09 52.43 L277.03 51.95 L278.97 51.39 L280.91 50.68 L282.86 49.81 L284.8 48.8 L286.74 47.72 L288.69 46.59 L290.63 45.51 L292.57 44.55 L294.51 43.87 L296.46 43.58 L298.4 43.77 L300.34 44.41 L302.29 45.4 L304.23 46.51 L306.17 47.57 L308.11 48.37 L310.06 48.75 L312.0 48.56 L313.94 47.76 L315.89 46.43 L317.83 44.69 L319.77 42.64 L321.71 40.45 L323.66 38.36 L323.66 53.50 H259.54 Z"/><path class="wcm-area wcm-positive" d="M323.66 38.36 L325.6 36.68 L327.54 35.67 L329.49 35.55 L331.43 36.34 L333.37 37.98 L335.31 40.28 L335.31 53.50 H323.66 Z"/><path class="wcm-area wcm-neutral" d="M335.31 40.28 L337.26 43.03 L339.2 46.05 L341.14 49.21 L343.09 52.38 L345.03 55.52 L346.97 58.6 L348.91 61.64 L350.86 64.77 L350.86 53.50 H335.31 Z"/><path class="wcm-area wcm-negative" d="M350.86 64.77 L352.8 66.15 L354.74 67.63 L356.69 69.58 L358.63 71.85 L360.57 74.34 L362.51 77.22 L364.46 79.94 L366.4 82.11 L368.34 83.91 L370.29 85.57 L372.23 86.94 L374.17 88.28 L376.11 89.42 L378.06 90.21 L380.0 90.92 L381.94 92.32 L383.89 93.66 L385.83 94.13 L387.77 94.45 L389.71 94.61 L391.66 94.48 L393.6 94.8 L395.54 94.7 L397.49 93.23 L399.43 91.34 L401.37 89.13 L403.31 86.68 L405.26 84.89 L407.2 83.3 L409.14 80.63 L411.09 78.57 L413.03 77.97 L414.97 78.06 L416.91 77.91 L418.86 78.28 L420.8 80.68 L422.74 83.14 L424.69 85.3 L426.63 86.82 L428.57 87.62 L430.51 87.69 L432.46 87.18 L434.4 86.26 L436.34 85.01 L438.29 83.62 L440.23 82.11 L442.17 80.64 L444.11 79.22 L446.06 77.94 L448.0 75.88 L448.0 53.50 H350.86 Z"/><line class="wcm-gridline" x1="40" x2="448" y1="17.49" y2="17.49"/><text x="33" y="21.49" text-anchor="end">+0.5</text><line class="wcm-gridline wcm-zero" x1="40" x2="448" y1="53.50" y2="53.50"/><text x="33" y="57.50" text-anchor="end">0</text><line class="wcm-gridline" x1="40" x2="448" y1="89.51" y2="89.51"/><text x="33" y="93.51" text-anchor="end">−0.5</text><path class="wcm-gridline" d="M40 101H448"/><path class="wcm-gridline" d="M40.00 101v4"/><text x="40.00" y="121" text-anchor="middle">0s</text><path class="wcm-gridline" d="M156.02 101v4"/><text x="156.02" y="121" text-anchor="middle">2s</text><path class="wcm-gridline" d="M272.04 101v4"/><text x="272.04" y="121" text-anchor="middle">4s</text><path class="wcm-gridline" d="M388.06 101v4"/><text x="388.06" y="121" text-anchor="middle">6s</text>
+          <path class="wcm-curve wcm-advantage" d="M40.0 38.82 L43.89 38.2 L47.77 37.19 L51.66 35.97 L55.54 35.58 L59.43 36.94 L63.31 39.76 L67.2 42.89 L71.09 45.4 L74.97 46.92 L78.86 47.64 L82.74 47.93 L86.63 48.23 L90.51 48.58 L94.4 48.7 L98.29 48.43 L102.17 47.82 L106.06 47.0 L109.94 45.92 L113.83 44.44 L117.71 42.4 L121.6 39.59 L125.49 36.1 L129.37 31.93 L133.26 27.1 L137.14 22.16 L141.03 18.08 L144.91 15.57 L148.8 14.7 L152.69 15.01 L156.57 15.7 L160.46 16.04 L164.34 15.67 L168.23 14.67 L172.11 13.46 L176.0 12.58 L179.89 12.54 L183.77 13.4 L187.66 14.88 L191.54 16.81 L195.43 19.15 L199.31 21.69 L203.2 24.16 L207.09 27.07 L210.97 31.22 L214.86 36.52 L218.74 42.61 L222.63 49.19 L226.51 56.06 L230.4 62.7 L234.29 68.31 L238.17 72.18 L242.06 73.99 L245.94 73.98 L249.83 72.52 L253.71 69.96 L257.6 66.38 L261.49 61.9 L265.37 57.63 L269.26 54.61 L273.14 52.95 L277.03 51.95 L280.91 50.68 L284.8 48.8 L288.69 46.59 L292.57 44.55 L296.46 43.58 L300.34 44.41 L304.23 46.51 L308.11 48.37 L312.0 48.56 L315.89 46.43 L319.77 42.64 L323.66 38.36 L327.54 35.67 L331.43 36.34 L335.31 40.28 L339.2 46.05 L343.09 52.38 L346.97 58.6 L350.86 64.77"/><path class="wcm-curve wcm-advantage wcm-forecast" d="M350.86 64.77 L354.74 67.63 L358.63 71.85 L362.51 77.22 L366.4 82.11 L370.29 85.57 L374.17 88.28 L378.06 90.21 L381.94 92.32 L385.83 94.13 L389.71 94.61 L393.6 94.8 L397.49 93.23 L401.37 89.13 L405.26 84.89 L409.14 80.63 L413.03 77.97 L416.91 77.91 L420.8 80.68 L424.69 85.3 L428.57 87.62 L432.46 87.18 L436.34 85.01 L440.23 82.11 L444.11 79.22 L448.0 75.88"/>
+          <line class="wcm-cursor" x1="40" x2="40" y1="6" y2="101"/>
+          <circle class="wcm-dot" r="3.4" cx="40" cy="38.82"/>
+        </svg>
+      </div>
+    </div>
+    <script type="application/json" data-wcm-coordinates>{"duration":7.033333,"value":[[40.0,75.78],[43.89,75.61],[47.77,76.1],[51.66,76.99],[55.54,77.35],[59.43,76.3],[63.31,73.97],[67.2,71.16],[71.09,68.56],[74.97,66.51],[78.86,64.98],[82.74,63.75],[86.63,62.66],[90.51,61.82],[94.4,61.34],[98.29,61.24],[102.17,61.4],[106.06,61.73],[109.94,62.24],[113.83,63.01],[117.71,64.06],[121.6,65.04],[125.49,65.23],[129.37,64.36],[133.26,63.06],[137.14,61.96],[141.03,61.2],[144.91,60.73],[148.8,60.47],[152.69,60.47],[156.57,60.7],[160.46,61.03],[164.34,61.17],[168.23,60.92],[172.11,60.31],[176.0,59.46],[179.89,58.5],[183.77,57.7],[187.66,57.18],[191.54,56.82],[195.43,56.47],[199.31,56.05],[203.2,55.61],[207.09,55.1],[210.97,54.48],[214.86,53.6],[218.74,51.95],[222.63,48.82],[226.51,44.03],[230.4,38.18],[234.29,32.43],[238.17,27.83],[242.06,24.99],[245.94,23.92],[249.83,24.2],[253.71,25.09],[257.6,25.73],[261.49,25.53],[265.37,24.34],[269.26,22.58],[273.14,20.91],[277.03,19.91],[280.91,19.92],[284.8,20.8],[288.69,22.25],[292.57,24.1],[296.46,26.08],[300.34,27.96],[304.23,30.19],[308.11,33.48],[312.0,37.6],[315.89,41.69],[319.77,44.77],[323.66,46.44],[327.54,46.86],[331.43,46.39],[335.31,45.42],[339.2,44.3],[343.09,43.22],[346.97,42.12],[350.86,40.59],[354.74,37.86],[358.63,33.44],[362.51,28.24],[366.4,23.63],[370.29,20.39],[374.17,18.45],[378.06,17.25],[381.94,16.38],[385.83,15.74],[389.71,15.68],[393.6,16.73],[397.49,19.4],[401.37,23.61],[405.26,28.65],[409.14,32.95],[413.03,35.03],[416.91,34.53],[420.8,32.18],[424.69,30.06],[428.57,30.22],[432.46,32.97],[436.34,37.28],[440.23,42.17],[444.11,46.92],[448.0,51.21]],"advantage":[[40.0,38.82],[43.89,38.2],[47.77,37.19],[51.66,35.97],[55.54,35.58],[59.43,36.94],[63.31,39.76],[67.2,42.89],[71.09,45.4],[74.97,46.92],[78.86,47.64],[82.74,47.93],[86.63,48.23],[90.51,48.58],[94.4,48.7],[98.29,48.43],[102.17,47.82],[106.06,47.0],[109.94,45.92],[113.83,44.44],[117.71,42.4],[121.6,39.59],[125.49,36.1],[129.37,31.93],[133.26,27.1],[137.14,22.16],[141.03,18.08],[144.91,15.57],[148.8,14.7],[152.69,15.01],[156.57,15.7],[160.46,16.04],[164.34,15.67],[168.23,14.67],[172.11,13.46],[176.0,12.58],[179.89,12.54],[183.77,13.4],[187.66,14.88],[191.54,16.81],[195.43,19.15],[199.31,21.69],[203.2,24.16],[207.09,27.07],[210.97,31.22],[214.86,36.52],[218.74,42.61],[222.63,49.19],[226.51,56.06],[230.4,62.7],[234.29,68.31],[238.17,72.18],[242.06,73.99],[245.94,73.98],[249.83,72.52],[253.71,69.96],[257.6,66.38],[261.49,61.9],[265.37,57.63],[269.26,54.61],[273.14,52.95],[277.03,51.95],[280.91,50.68],[284.8,48.8],[288.69,46.59],[292.57,44.55],[296.46,43.58],[300.34,44.41],[304.23,46.51],[308.11,48.37],[312.0,48.56],[315.89,46.43],[319.77,42.64],[323.66,38.36],[327.54,35.67],[331.43,36.34],[335.31,40.28],[339.2,46.05],[343.09,52.38],[346.97,58.6],[350.86,64.77]],"forecast":[[350.86,64.77],[354.74,67.63],[358.63,71.85],[362.51,77.22],[366.4,82.11],[370.29,85.57],[374.17,88.28],[378.06,90.21],[381.94,92.32],[385.83,94.13],[389.71,94.61],[393.6,94.8],[397.49,93.23],[401.37,89.13],[405.26,84.89],[409.14,80.63],[413.03,77.97],[416.91,77.91],[420.8,80.68],[424.69,85.3],[428.57,87.62],[432.46,87.18],[436.34,85.01],[440.23,82.11],[444.11,79.22],[448.0,75.88]],"stages":[{"from":0.0,"to":3.1,"label":"Normal","tone":"nominal"},{"from":3.1,"to":4.2,"label":"Unstable contact","tone":"error"},{"from":4.2,"to":5.4,"label":"Normal","tone":"nominal"},{"from":5.4,"to":7.1,"label":"Bottle tips over","tone":"error"}]}</script>
+  </div>
+  <figcaption>The left hand lowers the pink bottle smoothly onto the table — the critic immediately catches the unstable release as the bottle tips over.</figcaption>
+</figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: RESULTS -->
+    <section class="sec" id="results">
+      <div class="sec-header">
+        <span class="sec-kicker">04 · Results</span>
+        <h2>From Embodied Perception to Closed-Loop Control</h2>
+      </div>
+      <p class="res-section-lead">
+        A single pretrained backbone evaluated across embodied spatial reasoning, simulated manipulation, real-world humanoid deployment, autonomous driving, and video subtask annotation.
+      </p>
+
+      <!-- 04.1 · FIGURE 1 · EMBODIED SPATIAL VLM BENCHMARKS -->
+      <div class="res-subsec" id="res-vlm">
+        <div class="res-subhead">
+          <span class="res-subkicker">04.1 · Embodied Spatial VLM Benchmarks</span>
+          <h3>Strong Embodied Spatial Reasoning</h3>
+          <p>
+            Embodied pretraining delivers consistent gains over the base model across every spatial benchmark — enabling GreenVLA 2.0 to match or outperform much larger frontier and specialized vision-language models on 3D grounding, placement, and multi-view understanding.
+          </p>
+        </div>
+
+        <div class="res-plate">
+          <div class="res-legend">
+            <span class="res-legend-item"><i class="res-swatch res-swatch--ours"></i><strong style="color:#0b5d42">GreenVLA 2.0</strong></span>
+            <span class="res-legend-item"><i class="res-swatch res-swatch--frontier"></i>Frontier VLMs (64B / closed)</span>
+            <span class="res-legend-item"><i class="res-swatch res-swatch--peer"></i>Open embodied VLMs (4B–8B)</span>
+            <span class="res-legend-item"><i class="res-swatch res-swatch--base"></i>Qwen3.5-4B base</span>
+          </div>
+
+          <div class="res-grid-2">
+            <div class="res-panel" id="res-vlm-avg"></div>
+            <div class="res-panel" id="res-vlm-robospatial"></div>
+            <div class="res-panel" id="res-vlm-where2place"></div>
+            <div class="res-panel" id="res-vlm-blink"></div>
+          </div>
+
+          <div class="res-divider">
+            <div class="res-panel-head">
+              <span class="res-panel-head-title">Paired comparison: Qwen3.5-4B base → GreenVLA 2.0</span>
+              <span class="res-panel-head-note">Consistent improvement across all 10 spatial suites</span>
+            </div>
+            <div id="res-vlm-paired"></div>
+          </div>
+
+          <div class="res-caption">
+            <strong>Figure 1 · Embodied spatial understanding benchmarks.</strong>
+            The 4-task average aggregates RefSpatial, Where2Place, CV-Bench, and RoboSpatial-Home.
+          </div>
+        </div>
+      </div>
+
+      <!-- 04.2 · FIGURE 2 · GENERALIST SIMULATION BENCHMARKS (4 SUITES) -->
+      <div class="res-subsec" id="res-sim">
+        <div class="res-subhead">
+          <span class="res-subkicker">04.2 · Simulation Policy Benchmarks</span>
+          <div class="res-subhead-row">
+            <h3>Generalist Manipulation in Simulation</h3>
+            <span class="res-status-pill">Evaluation in progress</span>
+          </div>
+          <p>
+            Adapted from the same pretrained backbone, both <strong>GreenVLA 2.0</strong> and its compact <strong>Lite</strong> variant achieve strong, competitive results across diverse manipulation benchmarks — rivaling or surpassing specialized state-of-the-art policies across bimanual, mobile, and household tasks.
+          </p>
+        </div>
+
+        <div class="res-plate">
+          <div class="res-legend">
+            <span class="res-legend-item"><i class="res-swatch res-swatch--ours"></i><strong style="color:#0b5d42">GreenVLA 2.0</strong></span>
+            <span class="res-legend-item"><i class="res-swatch res-swatch--lite"></i><strong style="color:#167d63">GreenVLA 2.0 Lite</strong></span>
+            <span class="res-legend-item"><i class="res-swatch res-swatch--sibling"></i><strong style="color:#2a755d">GreenWAM</strong></span>
+            <span class="res-legend-item"><i class="res-swatch res-swatch--v1"></i>GreenVLA 1.0</span>
+            <span class="res-legend-item"><i class="res-swatch res-swatch--peer"></i>External baselines</span>
+          </div>
+
+          <div class="res-grid-2">
+            <div class="res-panel" id="res-sim-geniesim"></div>
+            <div class="res-panel" id="res-sim-robodojo"></div>
+          </div>
+
+          <div class="res-grid-2 res-divider">
+            <div class="res-panel" id="res-sim-robotwin"></div>
+            <div class="res-panel" id="res-sim-rc365"></div>
+          </div>
+
+          <div class="res-caption">
+            <strong>Figure 2 · Generalist manipulation benchmarks.</strong> Both GreenVLA 2.0 and GreenVLA 2.0 Lite are adapted from the shared backbone and evaluated under each benchmark's standard protocol. Hatched bars denote GreenWAM.
+          </div>
+        </div>
+      </div>
+
+      <!-- 04.3 · FIGURE 3 · REAL-WORLD AUTONOMOUS HUMANOID DEPLOYMENT -->
+      <div class="res-subsec" id="res-humanoid">
+        <div class="res-subhead">
+          <span class="res-subkicker">04.3 · Real-World Humanoid Deployment</span>
+          <h3>Whole-Body Control in Live Workflows</h3>
+          <p>
+            Integrated into the full software stack of the <strong>Green humanoid</strong>, GreenVLA 2.0 drives whole-body control (WBC) — demonstrating practical deployment in real-world service workflows. Stronger pretraining cuts real-robot adaptation time while delivering noticeably higher manipulation reliability than GreenVLA 1.0.
+          </p>
+        </div>
+
+        <div class="res-plate">
+          <div class="res-video-card res-video-solo">
+            <div class="res-video-frame">
+              <video src="media/humanoid_retail.mp4" poster="media/posters/humanoid_retail.jpg" controls muted loop playsinline preload="metadata"></video>
+            </div>
+            <div class="res-video-meta">
+              <strong>Live humanoid deployment</strong> — GreenVLA 2.0 executing whole-body control inside the full Green robot stack during unscripted multi-stage operation.
+            </div>
+          </div>
+
+          <div class="res-divider">
+            <div class="res-grid-humanoid-charts">
+              <div class="res-panel" id="res-humanoid-success"></div>
+              <div class="res-panel" id="res-humanoid-steps"></div>
+            </div>
+          </div>
+
+          <div class="res-caption">
+            <strong>Figure 3 · Real-world adaptation on the Green humanoid.</strong> Higher shelf-grasping success in 4&times; fewer fine-tuning steps compared with GreenVLA 1.0.
+          </div>
+        </div>
+      </div>
+
+      <!-- 04.4 · FIGURE 4 · CROSS-DOMAIN TRANSFER: AUTONOMOUS DRIVING (PAI-AV OFFLINE SFT & LINGOQA) -->
+      <div class="res-subsec" id="res-driving">
+        <div class="res-subhead">
+          <span class="res-subkicker">04.4 · Cross-Domain Transfer</span>
+          <h3>Autonomous Driving &amp; Scene Reasoning</h3>
+          <p>
+            The same generalist robotics backbone transfers directly to closed-loop urban driving and driving QA. Trained purely with map-free offline fine-tuning, GreenVLA 2.0 substantially outperforms matched-size driving baselines and rivals much larger specialized models.
+          </p>
+        </div>
+
+        <div class="res-plate">
+          <div class="res-grid-3">
+            <div class="res-video-card">
+              <div class="res-video-frame">
+                <video src="media/driving_greenwam.mp4" poster="media/posters/driving_greenwam.jpg" controls muted loop playsinline preload="metadata"></video>
+              </div>
+              <div class="res-video-meta">
+                <strong>GreenVLA 2.0 · GreenWAM</strong> — generative urban courtyard navigation with 3 s projected path and live route map in <a href="https://greenvla.github.io/GreenWAM/" target="_blank" rel="noopener">GreenWAM</a>.
+              </div>
+            </div>
+            <div class="res-video-card">
+              <div class="res-video-frame">
+                <video src="media/driving_alpasim_downtown.mp4" poster="media/posters/driving_alpasim_downtown.jpg" controls muted loop playsinline preload="metadata"></video>
+              </div>
+              <div class="res-video-meta">
+                <strong>GreenVLA 2.0 · AlpaSim Downtown</strong> — closed-loop multi-camera driving through city intersections and turns with BEV map.
+              </div>
+            </div>
+            <div class="res-video-card">
+              <div class="res-video-frame">
+                <video src="media/driving_alpasim_highway.mp4" poster="media/posters/driving_alpasim_highway.jpg" controls muted loop playsinline preload="metadata"></video>
+              </div>
+              <div class="res-video-meta">
+                <strong>GreenVLA 2.0 · AlpaSim Highway</strong> — closed-loop multi-lane merges and overpass descents with 5 s road-draped trajectory.
+              </div>
+            </div>
+          </div>
+
+          <div class="res-grid-drv-charts res-divider">
+            <div class="res-panel" id="res-drv-scene2hz"></div>
+            <div class="res-panel" id="res-drv-km2hz"></div>
+            <div class="res-panel" id="res-drv-lingoqa"></div>
+          </div>
+
+          <div class="res-caption">
+            <strong>Figure 4 · Closed-loop autonomous driving (AlpaSim) and driving QA (LingoQA).</strong> Map-free multi-camera policy trained purely with offline supervised fine-tuning, without HD maps or online simulator DAgger.
+          </div>
+        </div>
+      </div>
+
+      <!-- 04.5 · FIGURE 5 · TEMPORAL UNDERSTANDING & VIDEO SUBTASK ANNOTATION -->
+      <div class="res-subsec" id="res-videoqa">
+        <div class="res-subhead">
+          <span class="res-subkicker">04.5 · Temporal Understanding &amp; Subtask Annotation</span>
+          <h3>Automatic Video Subtask Annotation</h3>
+          <p>
+            Beyond generating actions, GreenVLA 2.0 understands synchronized multi-camera video streams and automatically annotates long-horizon demonstrations into subtask segments. Unlike static tabletop manipulation, humanoid deployments combine navigation, turning, and spatial movement with bimanual object handling across head and wrist views — making multi-view temporal annotation significantly more challenging.
+          </p>
+        </div>
+
+        <div class="res-plate">
+          <div class="res-vqa-stage">
+            <div class="res-vqa-tabs" role="tablist" aria-label="Video subtask annotation examples">
+              <button type="button" class="res-vqa-tab" role="tab" data-vqa-case="humanoid" aria-selected="true">Humanoid</button>
+              <button type="button" class="res-vqa-tab" role="tab" data-vqa-case="ego" aria-selected="false">Egocentric</button>
+              <button type="button" class="res-vqa-tab" role="tab" data-vqa-case="robodojo" aria-selected="false">Bimanual Arms</button>
+            </div>
+            <div class="res-vqa-video-wrap" id="res-vqa-video-wrap">
+              <img class="res-vqa-backdrop" id="res-vqa-backdrop" alt="" aria-hidden="true" hidden />
+              <div class="res-vqa-cams" id="res-vqa-cams" aria-hidden="true">
+                <span>Left wrist</span>
+                <span>Head</span>
+                <span>Right wrist</span>
+              </div>
+              <video id="res-vqa-video" src="media/subtask_notebook_bottle.mp4" poster="media/posters/subtask_notebook_bottle.jpg" controls muted loop playsinline preload="metadata"></video>
+            </div>
+
+            <div class="res-vqa-timeline-wrap">
+              <div class="res-vqa-track" id="res-vqa-track" aria-label="Subtask timeline"></div>
+              <div class="res-vqa-active-bar">
+                <span class="res-vqa-phase-text" id="res-vqa-phase-text">Turn from the counter and walk toward the display shelf.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="res-divider">
+            <div class="res-bar-head">
+              <span class="res-panel-head-title">Temporal Subtask Annotation Benchmark · Humanoid Navigation + Manipulation</span>
+            </div>
+            <div class="res-table-wrap">
+              <table class="res-table res-table--compact" aria-label="Temporal subtask annotation accuracy on humanoid navigation and manipulation data">
+                <thead>
+                  <tr>
+                    <th>Method</th>
+                    <th class="num">mIoU (all GT)</th>
+                    <th class="num">Boundary F1 @0.5</th>
+                    <th class="num">Action (semantic)</th>
+                    <th class="num">Hand</th>
+                    <th class="num">Object (semantic)</th>
+                    <th class="num">Object family</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Qwen3.5-4B base</td>
+                    <td class="num">37.77%</td>
+                    <td class="num">16.33%</td>
+                    <td class="num">58.06%</td>
+                    <td class="num">74.19%</td>
+                    <td class="num">35.48%</td>
+                    <td class="num">51.61%</td>
+                  </tr>
+                  <tr>
+                    <td>Perceptron MK1.5</td>
+                    <td class="num">46.77%</td>
+                    <td class="num">50.68%</td>
+                    <td class="num">79.03%</td>
+                    <td class="num">83.87%</td>
+                    <td class="num">33.87%</td>
+                    <td class="num">50.00%</td>
+                  </tr>
+                  <tr class="is-sibling">
+                    <td>GreenVLA 2.0 (pretrain)</td>
+                    <td class="num">51.73%</td>
+                    <td class="num">51.05%</td>
+                    <td class="num">80.65%</td>
+                    <td class="num">91.94%</td>
+                    <td class="num">40.32%</td>
+                    <td class="num">59.68%</td>
+                  </tr>
+                  <tr class="is-ours">
+                    <td>GreenVLA 2.0 (VideoQA)</td>
+                    <td class="num">71.89%</td>
+                    <td class="num">80.61%</td>
+                    <td class="num">100.00%</td>
+                    <td class="num">96.77%</td>
+                    <td class="num">95.16%</td>
+                    <td class="num">95.16%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="res-caption">
+            <strong>Figure 5 · Multi-camera video subtask annotation benchmark.</strong>
+            Evaluated on unseen real-world humanoid rollouts combining navigation and bimanual manipulation across head and wrist views (mIoU over all ground-truth intervals, boundary F1 at IoU &ge; 0.5, and semantic accuracy on matched intervals).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CITATION -->
+    <section class="sec" id="cite">
+      <div class="paper-info">
+        <div class="paper-info-head">
+          <div>
+            <h3>Citation</h3>
+            <div style="color:var(--text-2);font-size:0.9rem">Sber Robotics Center · November 2026</div>
+          </div>
+          <button type="button" class="copy-btn" id="copy-bib">Copy BibTeX</button>
+        </div>
+        <pre class="bib" id="bib-text">@techreport{sberrobotics2026greenvla2,
+  title       = {GreenVLA 2.0: Generalist Pretraining for Physical AI},
+  author      = {R. Babakian and D. Nerus and A. Raevskiy and A. Fedorov and D. Kulikov and G. Sidorov and D. Karatyshchev and M. Artemyev and K. Askarbek and E. Kupryashin and P. Fedotova and A. Postnikov},
+  institution = {Sber Robotics Center},
+  year        = {2026},
+  month       = {November}
+}</pre>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <img src="media/sber-robotics-logo.png" alt="Sber Robotics Center" class="footer-logo" />
+    <div class="footer-links">
+      <a href="#top">Top</a>
+      <a href="#domains">Overview</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#data">Data</a>
+      <a href="#results">Results</a>
+      <a href="#cite">Citation</a>
+    </div>
+    <div class="footer-copy">GreenVLA 2.0 · Sber Robotics Center · 2026</div>
+  </footer>
+
+  <script src="app.js?v=20261128t"></script>
+  <script defer src="results.js?v=20261128x"></script>
 </body>
 </html>
