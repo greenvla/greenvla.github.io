@@ -4874,6 +4874,49 @@ a:hover { color: var(--head); text-decoration-color: var(--head); }
   .arch-canvas .at-detail-panel {
     display: none !important;
   }
+  .at-live-prop {
+    padding: 4px 4px 5px;
+    border-radius: 9px;
+    border-width: 1.5px;
+  }
+  .alp-head {
+    height: 10px;
+    gap: 2px;
+  }
+  .alp-head span { font-size: 7.5px; }
+  .alp-head em { font-size: 6.2px; }
+  .alp-vec {
+    grid-template-rows: repeat(4, 1fr);
+    gap: 2.5px;
+    margin-top: 4px;
+  }
+  .alp-vec .alp-row:nth-child(5) { display: none; }
+  .at-prop-mask {
+    width: 7.5%;
+    padding: 4px 4px 5px;
+    border-radius: 9px;
+    border-width: 1.5px;
+    overflow: hidden;
+  }
+  .at-prop-mask[data-t="0"] { left: 12.1%; }
+  .at-prop-mask[data-t="1"] { left: 29.1%; }
+  .at-prop-mask[data-t="2"] { left: 46.1%; }
+  .apm-head {
+    height: 10px;
+    gap: 1.5px;
+  }
+  .apm-head span { font-size: 7.2px; }
+  .apm-head em { font-size: 6px; }
+  .apm-bits {
+    grid-template-rows: repeat(4, 1fr);
+    gap: 2.5px;
+    margin-top: 4px;
+  }
+  .apm-bits b {
+    font-size: 7px;
+    border-radius: 3px;
+  }
+  .apm-bits b:nth-child(5) { display: none; }
   .arch-mobile-card:not([hidden]) {
     display: block;
     position: relative;
