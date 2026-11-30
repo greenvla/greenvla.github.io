@@ -133,9 +133,11 @@
     });
 
     const vidObs = new IntersectionObserver(entries => {
+      const isMob = window.matchMedia('(max-width: 680px)').matches;
       for (const e of entries) {
         const v = e.target;
         if (e.isIntersecting) {
+          if (v.id === 'uas-3d-video' && isMob) continue;
           if (v.closest('[hidden]') || v.dataset.userPaused === 'true' || v.dataset.scrubbing === 'true') continue;
           v.muted = true;
           v.play().catch(() => {});
@@ -157,8 +159,10 @@
     const chBtns = [...document.querySelectorAll('#uas-channels .uas-pill')];
     const cards = [...document.querySelectorAll('#hub-grid .hub-card')];
     const hits = [...document.querySelectorAll('[data-robot-hit]')];
+    const mobTabs = [...document.querySelectorAll('.uas-mob-tab[data-mob-robot]')];
     const iframe = document.getElementById('uas-3d-iframe');
     const fallback = document.getElementById('uas-3d-fallback');
+    const uas3dVideo = document.getElementById('uas-3d-video');
     if (!hub || !colZone || !chBtns.length) return;
 
     const CHANNELS = [
@@ -177,8 +181,120 @@
       { key: 'car',     label: 'Autonomous Car', channels: ['base'] }
     ];
     const ROBOT_ORDER = ['green', 'galaxea', 'dogster', 'car'];
+    const MOB_SHIFT = { green: '-12.5%', galaxea: '-37.5%', dogster: '-62.5%', car: '-87.5%' };
+    // Exact 2.3 s sequential robot windows inside media/hub_3d_4robots.mp4 (9.2 s total)
+    const MOB_CLIP = {
+      green:   [0.02, 2.26],
+      galaxea: [2.32, 4.56],
+      dogster: [4.62, 6.86],
+      car:     [6.92, 9.14]
+    };
     const CH_BY_KEY = Object.fromEntries(CHANNELS.map(c => [c.key, c]));
     const ROB_BY_KEY = Object.fromEntries(ROBOTS.map(r => [r.key, r]));
+    const mobMedia = window.matchMedia('(max-width: 680px)');
+    let activeMobRobot = 'green';
+    let mobClipEnd = null;
+    let mobClipRaf = 0;
+
+    function stopMob3dClip() {
+      if (mobClipRaf) {
+        cancelAnimationFrame(mobClipRaf);
+        mobClipRaf = 0;
+      }
+      mobClipEnd = null;
+      if (uas3dVideo && !uas3dVideo.paused) {
+        uas3dVideo.dataset.autoPaused = 'true';
+        uas3dVideo.pause();
+      }
+    }
+
+    function seekMob3dRest(key) {
+      if (!uas3dVideo || !MOB_CLIP[key]) return;
+      stopMob3dClip();
+      uas3dVideo.loop = false;
+      const restTime = MOB_CLIP[key][1];
+      const applySeek = () => {
+        if (!mobMedia.matches || mobClipEnd !== null) return;
+        try { uas3dVideo.currentTime = restTime; } catch (_) {}
+      };
+      if (uas3dVideo.readyState >= 1) applySeek();
+      else uas3dVideo.addEventListener('loadedmetadata', applySeek, { once: true });
+    }
+
+    function playMob3dOnce(key) {
+      if (!uas3dVideo || !MOB_CLIP[key] || !mobMedia.matches) return;
+      stopMob3dClip();
+      uas3dVideo.loop = false;
+      const [start, end] = MOB_CLIP[key];
+      if (reducedMotion) {
+        seekMob3dRest(key);
+        return;
+      }
+      mobClipEnd = end;
+      const startPlay = () => {
+        if (!mobMedia.matches || mobClipEnd !== end) return;
+        try { uas3dVideo.currentTime = start; } catch (_) {}
+        delete uas3dVideo.dataset.userPaused;
+        uas3dVideo.muted = true;
+        uas3dVideo.play().catch(() => {});
+        const tick = () => {
+          if (!mobMedia.matches || mobClipEnd !== end) {
+            mobClipRaf = 0;
+            return;
+          }
+          if (uas3dVideo.currentTime >= end || uas3dVideo.ended) {
+            stopMob3dClip();
+            return;
+          }
+          mobClipRaf = requestAnimationFrame(tick);
+        };
+        mobClipRaf = requestAnimationFrame(tick);
+      };
+      if (uas3dVideo.readyState >= 1) startPlay();
+      else uas3dVideo.addEventListener('loadedmetadata', startPlay, { once: true });
+    }
+
+    function selectMobRobot(key, userTriggered) {
+      const rob = ROB_BY_KEY[key];
+      if (!rob) return;
+      activeMobRobot = key;
+      const activeChs = new Set(rob.channels);
+      mobTabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.mobRobot === key)));
+      if (wrap3d && MOB_SHIFT[key]) {
+        wrap3d.style.setProperty('--mob-shift', MOB_SHIFT[key]);
+      }
+      chBtns.forEach(b => {
+        const on = activeChs.has(b.dataset.ch);
+        b.classList.toggle('is-mob-on', on);
+        b.classList.toggle('is-mob-off', !on);
+      });
+      if (mobMedia.matches) {
+        if (userTriggered) playMob3dOnce(key);
+        else seekMob3dRest(key);
+      }
+      cards.forEach(c => {
+        const isActive = c.dataset.robot === key;
+        c.classList.toggle('is-mob-active', isActive);
+        if (!mobMedia.matches) return;
+        const vid = c.querySelector('video');
+        if (!vid) return;
+        if (isActive) {
+          if (!reducedMotion && (userTriggered || vid.dataset.userPaused !== 'true')) {
+            delete vid.dataset.userPaused;
+            vid.muted = true;
+            vid.play().catch(() => {});
+          }
+        } else if (!vid.paused) {
+          vid.dataset.autoPaused = 'true';
+          vid.pause();
+        }
+      });
+    }
+
+    mobTabs.forEach(t => {
+      t.addEventListener('click', () => selectMobRobot(t.dataset.mobRobot, true));
+    });
+    selectMobRobot(activeMobRobot, false);
 
     // Live 3D embed bridge (auto-activates when local robot3d-studio on :8791 is reachable)
     let embedReady = false;
@@ -244,6 +360,7 @@
 
     // 1. Unified 4-column rectangular hover zone (captures 3D robot + video card + gap seamlessly)
     colZone.addEventListener('pointermove', e => {
+      if (mobMedia.matches) return;
       const rect = colZone.getBoundingClientRect();
       if (!rect.width) return;
       const frac = Math.max(0, Math.min(0.9999, (e.clientX - rect.left) / rect.width));
@@ -256,15 +373,15 @@
 
     // Keyboard accessibility for video cards
     cards.forEach(c => {
-      c.addEventListener('focus', () => setFocus('robot', c.dataset.robot));
+      c.addEventListener('focus', () => { if (!mobMedia.matches) setFocus('robot', c.dataset.robot); });
       c.addEventListener('blur', () => { if (curMode === 'robot' && curKey === c.dataset.robot) setFocus(null, null); });
     });
 
     // 2. Channel pills pure hover (lights up matching robots + joint color / base trajectory while hovered)
     chBtns.forEach(btn => {
       const k = btn.dataset.ch;
-      btn.addEventListener('mouseenter', () => setFocus('channel', k));
-      btn.addEventListener('focus', () => setFocus('channel', k));
+      btn.addEventListener('mouseenter', () => { if (!mobMedia.matches) setFocus('channel', k); });
+      btn.addEventListener('focus', () => { if (!mobMedia.matches) setFocus('channel', k); });
       btn.addEventListener('mouseleave', () => { if (curMode === 'channel' && curKey === k) setFocus(null, null); });
       btn.addEventListener('blur', () => { if (curMode === 'channel' && curKey === k) setFocus(null, null); });
     });
@@ -272,6 +389,36 @@
       chWrap.addEventListener('mouseleave', () => { if (curMode === 'channel') setFocus(null, null); });
     }
     hub.addEventListener('mouseleave', () => setFocus(null, null));
+
+    const handleMobResize = () => {
+      if (mobMedia.matches) {
+        setFocus(null, null);
+        selectMobRobot(activeMobRobot, false);
+      } else {
+        if (mobClipRaf) {
+          cancelAnimationFrame(mobClipRaf);
+          mobClipRaf = 0;
+        }
+        mobClipEnd = null;
+        if (uas3dVideo) {
+          uas3dVideo.loop = true;
+          if (!reducedMotion && uas3dVideo.dataset.userPaused !== 'true') {
+            uas3dVideo.muted = true;
+            uas3dVideo.play().catch(() => {});
+          }
+        }
+        if (!reducedMotion) {
+          cards.forEach(c => {
+            const vid = c.querySelector('video');
+            if (vid && vid.dataset.userPaused !== 'true') {
+              vid.muted = true;
+              vid.play().catch(() => {});
+            }
+          });
+        }
+      }
+    };
+    if (mobMedia.addEventListener) mobMedia.addEventListener('change', handleMobResize);
   })();
 
   /* 4. Section 2: Interactive Architecture — GPU-Accelerated Live Elements (Frames, Proprio, Meta) */

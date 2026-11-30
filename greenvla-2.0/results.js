@@ -134,10 +134,11 @@
       }, vtxt));
 
       const lines = label.split('\n');
+      const lblFs = slot < 54 ? 9.6 : 10.4;
       lines.forEach((ln, li) => {
         g.appendChild(svgEl('text', {
           x: cx.toFixed(1), y: (yBase + 15 + li * 12.5).toFixed(1),
-          'text-anchor': 'middle', 'font-size': 10.4,
+          'text-anchor': 'middle', 'font-size': lblFs,
           'font-weight': (role === 'ours' || role === 'lite' || role === 'sibling') ? fw : '400',
           fill: lblCol
         }, ln));
@@ -296,7 +297,7 @@
   function initSimSection() {
     renderGreenWamBars('res-sim-geniesim', {
       bars: [
-        ['2.0', 70.5, 'ours'],
+        ['GreenVLA\n2.0', 70.5, 'ours'],
         ['GR00T\nN1.7', 46.8, 'peer'],
         ['π₀.₅', 57.4, 'peer'],
         ['Xiaomi\nR1', 59.4, 'peer'],
@@ -312,10 +313,10 @@
 
     renderGreenWamBars('res-sim-robodojo', {
       bars: [
-        ['2.0\nLite', 30.2, 'lite'],
+        ['GreenVLA\n2.0 Lite', 30.2, 'lite'],
         ['X-VLA', 10.1, 'peer'],
         ['π₀.₅', 11.4, 'peer'],
-        ['1.0', 14.2, 'v1'],
+        ['GreenVLA\n1.0', 14.2, 'v1'],
         ['Green\nWAM', 16.1, 'sibling'],
         ['Xiaomi\nR1', 20.1, 'peer'],
         ['Galaxea\nG0.5', 20.2, 'peer'],
@@ -330,7 +331,7 @@
 
     renderGreenWamBars('res-sim-robotwin', {
       bars: [
-        ['2.0', 61.0, 'ours'],
+        ['GreenVLA\n2.0', 61.0, 'ours'],
         ['Fast\nWAM', 39.9, 'peer'],
         ['Xiaomi\nR0', 40.5, 'peer'],
         ['X-VLA', 44.5, 'peer'],
@@ -347,8 +348,8 @@
 
     renderGreenWamBars('res-sim-rc365', {
       bars: [
-        ['2.0', 51.6, 'ours'],
-        ['2.0\nLite', 38.5, 'lite'],
+        ['GreenVLA\n2.0', 51.6, 'ours'],
+        ['GreenVLA\n2.0 Lite', 38.5, 'lite'],
         ['GR00T\nN1.6', 21.9, 'peer'],
         ['GR00T\nN1.5', 23.9, 'peer']
       ],
@@ -392,7 +393,7 @@
   function initDrivingSection() {
     renderGreenWamBars('res-drv-scene2hz', {
       bars: [
-        ['2.0', 80.9, 'ours', '80.9'],
+        ['GreenVLA\n2.0', 80.9, 'ours', '80.9'],
         ['Qwen-Drive\n4B', 58.1, 'peer', '58.1']
       ],
       yMin: 0, yMax: 96,
@@ -403,7 +404,7 @@
 
     renderGreenWamBars('res-drv-km2hz', {
       bars: [
-        ['2.0', 1.17, 'ours', '1.17'],
+        ['GreenVLA\n2.0', 1.17, 'ours', '1.17'],
         ['Qwen-Drive\n4B', 0.48, 'peer', '0.48']
       ],
       yMin: 0, yMax: 1.42,
@@ -414,8 +415,8 @@
 
     renderGreenWamBars('res-drv-lingoqa', {
       bars: [
-        ['2.0', 74.6, 'ours'],
-        ['2.0\nLite', 65.8, 'lite'],
+        ['GreenVLA\n2.0', 74.6, 'ours'],
+        ['GreenVLA\n2.0 Lite', 65.8, 'lite'],
         ['GPT\n4o', 56.0, 'peer'],
         ['Wayve\n7B', 60.8, 'peer'],
         ['Alpa-R1\n7B', 66.2, 'peer'],
@@ -430,6 +431,34 @@
       subtitle: 'Driving scene question answering (%)',
       width: 640, height: 205
     });
+
+    const drvTabs = [...document.querySelectorAll('.res-drv-tab[data-drv-idx]')];
+    const drvCards = [...document.querySelectorAll('#res-drv-videos .res-video-card')];
+    if (drvTabs.length && drvCards.length) {
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const selectDrv = (idx, userTriggered) => {
+        drvTabs.forEach(t => t.setAttribute('aria-selected', String(Number(t.dataset.drvIdx) === idx)));
+        drvCards.forEach((card, i) => {
+          const on = i === idx;
+          card.classList.toggle('is-mob-active', on);
+          const vid = card.querySelector('video');
+          if (!vid) return;
+          if (on) {
+            if (userTriggered && !reducedMotion) {
+              delete vid.dataset.userPaused;
+              vid.muted = true;
+              vid.play().catch(() => {});
+            }
+          } else if (!vid.paused) {
+            vid.dataset.autoPaused = 'true';
+            vid.pause();
+          }
+        });
+      };
+      drvTabs.forEach(tab => {
+        tab.addEventListener('click', () => selectDrv(Number(tab.dataset.drvIdx), true));
+      });
+    }
   }
 
   /* =========================================================

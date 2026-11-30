@@ -7,8 +7,8 @@
   <meta name="description" content="GreenVLA 2.0 unifies whole-body humanoids & manipulation, legged robot navigation, and autonomous driving in one multi-embodiment Vision-Language-Action pretraining." />
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
   <link rel="icon" href="favicon.ico" sizes="32x32" />
-  <link rel="stylesheet" href="styles.css?v=20261128t" />
-  <link rel="stylesheet" href="results.css?v=20261128m" />
+  <link rel="stylesheet" href="styles.css?v=20261130d" />
+  <link rel="stylesheet" href="results.css?v=20261130f" />
 </head>
 <body>
   <a class="skip-link" href="#domains">Skip to content</a>
@@ -168,16 +168,24 @@
 
         <!-- Row 3: Wide Continuation of L-Shaped Unified Action Space Tile -->
         <div class="bento-uas-body">
+          <!-- Mobile-only Embodiment Switcher (hidden on desktop) -->
+          <div class="uas-mob-tabs" id="uas-mob-tabs" role="tablist" aria-label="Select robot embodiment">
+            <button type="button" class="uas-mob-tab" role="tab" data-mob-robot="green" aria-selected="true">Humanoid</button>
+            <button type="button" class="uas-mob-tab" role="tab" data-mob-robot="galaxea" aria-selected="false">Bimanual</button>
+            <button type="button" class="uas-mob-tab" role="tab" data-mob-robot="dogster" aria-selected="false">Delivery</button>
+            <button type="button" class="uas-mob-tab" role="tab" data-mob-robot="car" aria-selected="false">Vehicle</button>
+          </div>
+
           <div class="uas-stage" id="uas-stage">
             <!-- Minimal Apple-Style Channel Pills -->
             <div class="uas-pills" id="uas-channels" role="group" aria-label="Unified Action Space channels">
-              <button type="button" class="uas-pill" data-ch="l_arm" style="--cc:#13946a"><i></i>Left Arm</button>
-              <button type="button" class="uas-pill" data-ch="r_arm" style="--cc:#d97706"><i></i>Right Arm</button>
-              <button type="button" class="uas-pill" data-ch="l_hand" style="--cc:#0f8f63"><i></i>Left Hand</button>
-              <button type="button" class="uas-pill" data-ch="r_hand" style="--cc:#c27803"><i></i>Right Hand</button>
-              <button type="button" class="uas-pill" data-ch="body" style="--cc:#2563eb"><i></i>Torso</button>
-              <button type="button" class="uas-pill" data-ch="legs" style="--cc:#7659b8"><i></i>Legs</button>
-              <button type="button" class="uas-pill" data-ch="base" style="--cc:#0d9488"><i></i>Base</button>
+              <button type="button" class="uas-pill is-mob-on" data-ch="l_arm" style="--cc:#13946a"><i></i>Left Arm</button>
+              <button type="button" class="uas-pill is-mob-on" data-ch="r_arm" style="--cc:#d97706"><i></i>Right Arm</button>
+              <button type="button" class="uas-pill is-mob-on" data-ch="l_hand" style="--cc:#0f8f63"><i></i>Left Hand</button>
+              <button type="button" class="uas-pill is-mob-on" data-ch="r_hand" style="--cc:#c27803"><i></i>Right Hand</button>
+              <button type="button" class="uas-pill is-mob-on" data-ch="body" style="--cc:#2563eb"><i></i>Torso</button>
+              <button type="button" class="uas-pill is-mob-on" data-ch="legs" style="--cc:#7659b8"><i></i>Legs</button>
+              <button type="button" class="uas-pill is-mob-off" data-ch="base" style="--cc:#0d9488"><i></i>Base</button>
             </div>
           </div>
 
@@ -214,7 +222,7 @@
 
             <!-- 4 Compact Real-World & Sim HD Videos Aligned 1-to-1 Under Each Robot -->
             <div class="hub-grid" id="hub-grid">
-            <article class="hub-card" data-robot="green" style="--hc:#13946a" tabindex="0">
+            <article class="hub-card is-mob-active" data-robot="green" style="--hc:#13946a" tabindex="0">
               <div class="hub-media">
                 <video src="media/hub_humanoid.mp4" poster="media/posters/hub_humanoid.jpg" muted loop playsinline autoplay preload="metadata"></video>
               </div>
@@ -1577,8 +1585,13 @@
         </div>
 
         <div class="res-plate">
-          <div class="res-grid-3">
-            <div class="res-video-card">
+          <div class="res-drv-tabs" id="res-drv-tabs" role="tablist" aria-label="Autonomous driving video examples">
+            <button type="button" class="res-drv-tab" role="tab" data-drv-idx="0" aria-selected="true"><span>GreenWAM</span><small>Courtyard</small></button>
+            <button type="button" class="res-drv-tab" role="tab" data-drv-idx="1" aria-selected="false"><span>AlpaSim</span><small>Downtown</small></button>
+            <button type="button" class="res-drv-tab" role="tab" data-drv-idx="2" aria-selected="false"><span>AlpaSim</span><small>Highway</small></button>
+          </div>
+          <div class="res-grid-3" id="res-drv-videos">
+            <div class="res-video-card is-mob-active">
               <div class="res-video-frame">
                 <video src="media/driving_greenwam.mp4" poster="media/posters/driving_greenwam.jpg" controls muted loop playsinline preload="metadata"></video>
               </div>
@@ -1752,7 +1765,7 @@
     <div class="footer-copy">GreenVLA 2.0 · Sber Robotics Center · 2026</div>
   </footer>
 
-  <script src="app.js?v=20261128u"></script>
-  <script defer src="results.js?v=20261128x"></script>
+  <script src="app.js?v=20261130b"></script>
+  <script defer src="results.js?v=20261130b"></script>
 </body>
 </html>
